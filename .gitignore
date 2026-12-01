@@ -1,0 +1,35 @@
+.DS_Store
+/config/local.php
+.env
+*.log
+EOFcat > .htaccess <<'EOF'
+Options -Indexes
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+/vendor/
+
+# Local configuration and credentials
+/config/local.php
+.env
+.env.*
+!.env.example
+
+# Supplier data and uploaded files
+/config/supplier_workbooks/
+/uploads/
+*.xls
+*.xlsx
+
+# Database backups
+*.sql.gz
+*backup*.sql
+/backups/
+
+# Composer dependencies
+/vendor/
+
+# Local system files
+.DS_Store
+*.log

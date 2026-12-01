@@ -1,0 +1,8 @@
+# CGS 2.2C.2 — Grouped shop preview and variant options
+Requires Stage 2.2C.1. Back up application, database and uploads. Merge this archive with rsync (no --delete), then run bin/migrate.php using MAMP PHP. Migration 008 adds one nullable JSON column to cgs_variants; no records are merged or deleted.
+
+Products > Shop preview shows one card per active parent product, with a From price when active variant prices differ. View options opens the detail page. Retail and trade mode are maintained when navigating. Bundles retain existing presentation and eligibility rules. There is no checkout or stock integration yet.
+
+Variants / SKUs > Edit: Variant options uses one Option=Value per line, e.g. Colour=Green and Attachment=Grommet-Tie. Existing recognised solid flag descriptions are inferred on read until saved; blank saved options disable inference. All variants of a product need consistent option labels and unique combinations to use separate selectors; otherwise a complete SKU dropdown is shown. Only active combinations are offered. New promotions show editable suggestions; review those after changing a variant name. A selected variant uses its primary supplier photograph when available, otherwise the parent photograph, otherwise a placeholder. The listing prefers the parent photograph. Shared supplier photographs remain shared, not recoloured or modified.
+
+Tests: PHP lint, JS syntax, pure PHP option parsing, inference and matrix tests. Live MySQL/browser testing not performed. No changes to authentication, prices, image links, supplier import history or stock. Carpark merged photograph association issue remains deferred.

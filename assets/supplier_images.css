@@ -1,0 +1,2 @@
+.supplier-thumb{width:96px;height:80px;object-fit:contain;background:#fff;border:1px solid #ddd;border-radius:4px;vertical-align:middle}.supplier-thumb:hover{border-color:#d4b500}td:has(.supplier-thumb) small{display:block;font-size:11px;color:#666}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.sim-card{border:1px solid #ddd;border-radius:6px;padding:12px;overflow-wrap:anywhere}.sim-card .supplier-thumb{width:100%;height:120px}.sim-action{display:inline-block;margin:4px 4px 4px 0}.sim-action button{font-size:12px;padding:7px 10px}

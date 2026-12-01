@@ -1,0 +1,29 @@
+/* CGS brand layer. Loaded after module styles; no changes to catalogue forms or tables. */
+.cgs-branded{--cgs-yellow:#ffe000;--cgs-ink:#111d40;--cgs-black:#080808;--cgs-silver:#dfe3e8;background:#f3f5f7;color:var(--cgs-ink)}
+.cgs-branded>header{background:var(--cgs-black);border-bottom:3px solid var(--cgs-yellow);padding:12px 28px;gap:16px}
+.cgs-branded .brand img{width:230px;max-width:100%;height:auto;display:block}
+.cgs-branded .header-right{gap:12px}
+.cgs-branded .env{display:inline-flex;align-items:center;border:1px solid transparent;padding:8px 12px;border-radius:5px;font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.4}
+.cgs-branded .env-dev{background:var(--cgs-yellow);color:#111}
+.cgs-branded .env-test{background:#a82030;color:white;border-color:#e45e69}
+.cgs-branded .env-prod{background:#202020;color:white;border-color:#929292}
+.cgs-branded .env-unknown{background:#fff;color:#111;border-color:#ffe000}
+.cgs-branded .shell>aside{background:#151515;border-right:1px solid #303030;padding:20px 12px}
+.cgs-branded .shell>aside nav a{border:1px solid transparent;border-radius:6px;line-height:1.35}
+.cgs-branded .shell>aside nav a.active{background:var(--cgs-yellow);color:#111;border-color:#ffe000}
+.cgs-branded .shell>aside nav a:not(.active):hover{background:#323232;color:white;border-color:#555}
+.cgs-branded .shell>main>h1{font-weight:780;letter-spacing:-.035em}
+.cgs-branded .dashboard-intro{background:#111d40;color:white;border-left:5px solid var(--cgs-yellow);border-radius:8px;padding:17px 20px;margin:0 0 20px}
+.cgs-branded .dashboard-intro strong{font-size:17px;display:block;margin-bottom:4px}
+.cgs-branded .dashboard-intro p{margin:0;color:#e1e5ef}
+.cgs-branded .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-top:3px solid #c4c9d1;transition:border-color .15s,box-shadow .15s}
+.cgs-branded .tile-products,.cgs-branded .tile-price_review{border-top-color:#d7b900}
+.cgs-branded .tile:hover{border-color:#ad9500;box-shadow:0 4px 12px #111d4010}
+.cgs-branded .tile p{flex:1}
+.cgs-branded .tile-products .tag,.cgs-branded .tile-price_review .tag{background:#fff6bb;color:#423800}
+.cgs-branded .login{max-width:490px}
+.cgs-branded .login .panel{border-top:4px solid var(--cgs-yellow);padding:26px;box-shadow:0 8px 30px #111d400b}
+.cgs-branded .login-brand{display:block;width:220px;max-width:100%;height:auto;margin:0 auto 24px}
+.cgs-branded>footer{border-top:1px solid var(--cgs-silver)}
+@media(max-width:700px){.cgs-branded>header{padding:12px 16px}.cgs-branded .brand img{width:180px}.cgs-branded .header-right{gap:8px}.cgs-branded .env{padding:6px 9px;font-size:11px}.cgs-branded .shell>aside{padding:10px;border-right:0}.cgs-branded .login{margin:2vh auto}.cgs-branded .login .panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){.cgs-branded .tile{transition:none}}
