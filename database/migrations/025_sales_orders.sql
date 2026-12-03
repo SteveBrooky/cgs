@@ -1,0 +1,20 @@
+CREATE TABLE cgs_sales_orders (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ quotation_id BIGINT UNSIGNED NOT NULL,
+ customer_id BIGINT UNSIGNED NOT NULL,
+ fulfilment ENUM('delivery','collection') NOT NULL,
+ customer_po VARCHAR(100) NOT NULL DEFAULT '',
+ required_date DATE NULL,
+ order_notes TEXT NOT NULL,
+ order_snapshot JSON NOT NULL,
+ net_cents BIGINT NOT NULL,
+ gst_cents BIGINT NOT NULL,
+ total_cents BIGINT NOT NULL,
+ created_by BIGINT UNSIGNED NOT NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY (quotation_id),
+ KEY (customer_id,id),
+ FOREIGN KEY (quotation_id) REFERENCES cgs_quotation_outcomes(quotation_id),
+ FOREIGN KEY (customer_id) REFERENCES cgs_customers(id),
+ FOREIGN KEY (created_by) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

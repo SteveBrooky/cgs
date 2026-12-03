@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/display_date.php';
 require_once __DIR__.'/supplier_updates.php';
 function sc_link(int $id=0): string {return url('products').'&tab=supplier_catalogue'.($id?'&import_id='.$id:'');}
 function sc_review(array $user): never {
@@ -41,7 +42,7 @@ function sc_render(array $user): void {
  if(isset($_SESSION['sc_message'])){echo '<p class="notice">'.e($_SESSION['sc_message']).'</p>';unset($_SESSION['sc_message']);}
  $imports=$p->query('SELECT i.*,s.name AS supplier FROM cgs_supplier_imports i JOIN cgs_suppliers s ON s.id=i.supplier_id ORDER BY i.id DESC')->fetchAll();
  echo '<section class="panel"><h2>Import history</h2><div class="scroll"><table><thead><tr><th>Import</th><th>Supplier / file</th><th>Created</th><th>Status</th></tr></thead><tbody>';
- foreach($imports as $i)echo '<tr><td><a href="'.e(sc_link((int)$i['id'])).'">#'.e($i['id']).'</a></td><td>'.e($i['supplier'].' / '.$i['filename']).'</td><td>'.e($i['created_at']).'</td><td>'.e($i['status']).((int)$i['id']===su_current($p,(int)$i['supplier_id'])?' · Current':'').'</td></tr>';
+ foreach($imports as $i)echo '<tr><td><a href="'.e(sc_link((int)$i['id'])).'">#'.e($i['id']).'</a></td><td>'.e($i['supplier'].' / '.$i['filename']).'</td><td>'.e(cgs_display_date($i['created_at'])).'</td><td>'.e($i['status']).((int)$i['id']===su_current($p,(int)$i['supplier_id'])?' · Current':'').'</td></tr>';
  echo '</tbody></table></div>';if(!$imports)echo '<p>No imports yet. Stage a workbook using the Terminal command in the installation guide.</p>';echo '</section>';
  $id=filter_var($_GET['import_id']??0,FILTER_VALIDATE_INT);if(!$id)return;
  $s=$p->prepare('SELECT * FROM cgs_supplier_imports WHERE id=?');$s->execute([$id]);$i=$s->fetch();if(!$i){echo '<p>Import not found.</p>';return;}

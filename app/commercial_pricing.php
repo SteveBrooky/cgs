@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/display_date.php';
 // Stage 2.2D.2: commercial reviews independent of supplier events.
 function cp_target($s): ?string {
  if(!is_string($s))throw new InvalidArgumentException('Invalid margin target.');
@@ -52,7 +53,7 @@ function cp_post(array $user): void {
 function cp_history(PDO $p): void {
  $sql="SELECT h.reviewed_at,h.sku,h.kind,h.cost,h.old_retail,h.old_trade,h.new_retail,h.new_trade,h.reason,u.name reviewer FROM cgs_commercial_price_history h JOIN users u ON u.id=h.reviewed_by UNION ALL SELECT r.reviewed_at,v.sku,'sku',r.cost,r.old_retail,r.old_trade,r.new_retail,r.new_trade,'Supplier cost review (earlier release)',u.name FROM cgs_price_reviews r JOIN cgs_variants v ON v.id=r.variant_id JOIN users u ON u.id=r.reviewed_by WHERE NOT EXISTS(SELECT 1 FROM cgs_commercial_price_history h WHERE h.event_id=r.event_id) ORDER BY reviewed_at DESC LIMIT 200";
  echo '<p>Latest 200 approved pricing decisions, including earlier supplier reviews. All prices ex GST.</p><div class="scroll"><table><thead><tr><th>Date / reviewer</th><th>SKU</th><th>Cost</th><th>Retail</th><th>Trade</th><th>Reason</th></tr></thead><tbody>';
- foreach($p->query($sql)->fetchAll() as $r)echo '<tr><td>'.e($r['reviewed_at']).'<br>'.e($r['reviewer']).'</td><td>'.e($r['sku']).' ('.e($r['kind']).')</td><td>'.cat_price($r['cost']).'</td><td>'.cat_price($r['old_retail']).' → '.cat_price($r['new_retail']).'</td><td>'.($r['old_trade']===null?'Retail fallback':cat_price($r['old_trade'])).' → '.($r['new_trade']===null?'Retail fallback':cat_price($r['new_trade'])).'</td><td>'.e($r['reason']).'</td></tr>';
+ foreach($p->query($sql)->fetchAll() as $r)echo '<tr><td>'.e(cgs_display_date($r['reviewed_at'])).'<br>'.e($r['reviewer']).'</td><td>'.e($r['sku']).' ('.e($r['kind']).')</td><td>'.cat_price($r['cost']).'</td><td>'.cat_price($r['old_retail']).' → '.cat_price($r['new_retail']).'</td><td>'.($r['old_trade']===null?'Retail fallback':cat_price($r['old_trade'])).' → '.($r['new_trade']===null?'Retail fallback':cat_price($r['new_trade'])).'</td><td>'.e($r['reason']).'</td></tr>';
  echo '</tbody></table></div>';
 }
 function cp_target_form(PDO $p): void {

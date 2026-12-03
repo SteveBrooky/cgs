@@ -1,0 +1,61 @@
+/* Inventory-only presentation, compatible with CGS's self-only style CSP. */
+.cgs-branded .iv-status{display:inline-block;padding:4px 8px;border:1px solid;border-radius:5px;font-weight:700;line-height:1.4;white-space:normal}
+.cgs-branded .iv-status--urgent{color:#92202d;background:#fff0f1;border-color:#c64b58}
+.cgs-branded .iv-status--warning{color:#805300;background:#fff4d6;border-color:#bf8b24}
+.cgs-branded .iv-status--ok{color:#17633c;background:#eef9f0;border-color:#71a886}
+.cgs-branded .iv-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.cgs-branded .iv-nav .iv-nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;box-sizing:border-box;padding:8px 15px;border:1px solid #c9ced6;border-radius:5px;background:#fff;color:#111d40;font-size:14px;font-weight:600;text-decoration:none}
+.cgs-branded .iv-nav .iv-nav-button.is-active{background:#ffe000;border-color:#d4ba00;color:#111}
+.cgs-branded .iv-nav .iv-nav-button:hover{border-color:#927e00;text-decoration:none}
+.cgs-branded .iv-nav .iv-nav-button:focus-visible{outline:2px solid #111d40;outline-offset:3px}
+
+/* Procurement uses the same navigation and alert classes as inventory. */
+.cgs-branded .pc-numbers th:nth-child(n+2):nth-child(-n+6),.cgs-branded .pc-numbers td:nth-child(n+2):nth-child(-n+6){text-align:right;font-variant-numeric:tabular-nums}
+.cgs-branded .pc-range{border:1px solid #c9ced6;border-radius:5px;padding:12px;margin:12px 0}
+.cgs-branded .pc-range legend{font-weight:600;padding:0 5px}
+
+/* Align inventory and order assessment numeric columns, including headers. */
+.cgs-branded .iv-alert-numbers :is(th,td):nth-child(n+2):nth-child(-n+7),
+.cgs-branded .iv-stock-numbers :is(th,td):nth-child(n+3):nth-child(-n+11),
+.cgs-branded .iv-order-numbers :is(th,td):nth-child(n+2):nth-child(-n+9),
+.cgs-branded .ia-numbers :is(th,td):nth-child(n+3):nth-child(-n+5),
+.cgs-branded .iv-history-numbers :is(th,td):nth-child(n+3):nth-child(-n+4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cgs-branded .cgs-source-nav{margin:0 0 16px}
+.cgs-branded .po-table .po-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cgs-branded .po-table input[type=number]{min-width:90px;text-align:right}
+.cgs-branded .po-check{display:flex;align-items:center;gap:8px;white-space:normal}
+.cgs-branded .po-check input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:#e4c900}
+
+.po-table input.po-unit-cost{min-width:90px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Compact PO status, aligned rows and stock incoming counts. */
+.cgs-branded .po-table :is(th,td),.cgs-branded .iv-stock-numbers :is(th,td),.cgs-branded .iv-incoming-numbers :is(th,td){vertical-align:middle}
+.cgs-branded .po-table .po-freight-label{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;white-space:normal;flex-wrap:wrap}
+.cgs-branded .po-table .po-freight-label select{width:160px;max-width:100%;min-width:0;margin:0;display:inline-block;box-sizing:border-box}
+.cgs-branded .iv-incoming-numbers :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+.cgs-branded .prc-requirements th:nth-child(n+2):nth-child(-n+9),.cgs-branded .prc-requirements td:nth-child(n+2):nth-child(-n+9){text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+
+/* Purchasing authority: keep input and action on one line. */
+.cgs-branded .pa-table td{vertical-align:middle}
+.cgs-branded .pa-limit-form{display:flex;align-items:center;gap:10px;margin:0;flex-wrap:nowrap}
+.cgs-branded .pa-limit-form input[name=limit_nzd]{width:150px;min-width:100px;max-width:100%;margin:0;text-align:right;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.cgs-branded .pa-limit-form button{margin:0;white-space:nowrap;flex:0 0 auto;width:auto}
+/* Delivery forecast: compact aligned controls, independent of global grid rules. */
+.cgs-branded .df-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:12px 0 18px}
+.cgs-branded .df-row>label{margin:0;min-width:0}
+.cgs-branded .df-row>label:not(.po-check){flex:0 1 300px}
+.cgs-branded .df-row>label.po-check{display:flex;align-items:center;min-height:46px;gap:8px}
+.cgs-branded .df-row>label.po-check input{margin:0;width:22px;height:22px;flex:0 0 22px}
+.cgs-branded .df-row>.df-action{align-self:flex-end;width:auto;min-height:46px;margin:0;white-space:nowrap}
+.cgs-branded .df-breakdown{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px;max-width:850px}
+.cgs-branded .df-breakdown dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.cgs-branded .df-panel table th:last-child,.cgs-branded .df-panel table td:last-child{text-align:right}
+.cgs-branded .df-panel table td{vertical-align:middle}
+@media(max-width:600px){.cgs-branded .df-row{align-items:flex-start}.cgs-branded .df-row>label:not(.po-check){flex-basis:100%}.cgs-branded .df-row>label.po-check{min-height:32px}.cgs-branded .df-breakdown{gap:8px}}
+.df-supply th:nth-child(n+3),.df-supply td:nth-child(n+3){text-align:right;vertical-align:middle}.df-panel details{margin:12px 0}.df-panel summary{cursor:pointer;font-weight:600}.df-panel .df-row{margin-top:16px}
+
+.dr-table td,.dr-table th{vertical-align:middle}.dr-table details{padding:.35rem 0}.dr-table summary{cursor:pointer;font-weight:600}.dr-table.df-supply th:nth-child(n+4):nth-child(-n+5),.dr-table.df-supply td:nth-child(n+4):nth-child(-n+5){text-align:right}
+#delivery-assessment{scroll-margin-top:1rem}
+
+.cgs-branded .df-supply th.df-total-qty{text-align:right;font-variant-numeric:tabular-nums}

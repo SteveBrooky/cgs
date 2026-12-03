@@ -1,0 +1,8 @@
+# Stage 4.4B.1 – Native quotation PDF download (0.4.4.4)
+Apply over 0.4.4.3. No database migration. Dompdf 3.1-compatible Composer dependency must already be installed in both environments. This package deliberately does not replace composer.json, composer.lock or vendor.
+
+Download PDF is available from the draft quotation panel and the preview toolbar. Uses the same saved draft content and calculations as the preview, with a compact A4 PDF stylesheet, embedded local logo and no remote resources, JavaScript or PHP execution in Dompdf. Downloads are authenticated by the existing Sales access checks and are not cached. Draft PDF is generated on demand and does not issue, lock, email or archive the document. Filename CGS-Q00012-R01.pdf (example).
+
+Tests: run bin/test_quotation_document.php (63 assertions) or bin/test_quotation_document.php --pdf (65 assertions with Dompdf). Run bin/test_quotation_lines.php (58 assertions). Native PDF tests require the installed Composer dependency and PHP extensions. The development environment has no Dompdf or required DOM/mbstring PHP extensions; HTML tests and alternate-renderer A4 single/multipage layout verification are not proof of native Dompdf compatibility. Inspect actual downloaded PDFs in Safari and Chrome, including multiple pages, all totals, optional signature and hidden line prices. Both UI and PDF are still marked DRAFT.
+
+Sync allowlist additions: app/quotation_pdf.php, assets/quotation_pdf.css, STAGE4_4B_1_README.md. Composer manifests are synced by the existing utility; verify dependency installation/lock alignment separately because vendor is excluded. No migration added; expected 21 migration records remain.

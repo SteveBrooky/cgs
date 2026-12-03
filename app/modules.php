@@ -6,7 +6,7 @@ return [
 'products'=>['Products',['operations','sales'],'Catalogue, variants, bundles and pricing'],
 'inventory'=>['Inventory',['operations','delivery'],'Stock balances, receipts and allocations'],
 'procurement'=>['Procurement',['operations'],'Supplier and production orders'],
-'delivery'=>['Delivery',['delivery'],'Picking, packing and dispatch'],
+'delivery'=>['Delivery',['delivery','sales','operations'],'Fulfilment workspace, order readiness and release checks'],
 'reports'=>['Reporting',['sales','operations','delivery'],'Sales, stock and fulfilment reporting'],
 'users'=>['Users',['system_admin'],'Staff access and role assignments'],
 'settings'=>['Settings',['system_admin'],'System configuration'],

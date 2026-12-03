@@ -1,0 +1,1 @@
+ALTER TABLE cgs_purchase_orders MODIFY status ENUM('draft','issued','cancelled') NOT NULL DEFAULT 'draft', ADD freight_status ENUM('unknown','estimated','confirmed') NOT NULL DEFAULT 'unknown', ADD issued_at DATETIME NULL, ADD issued_pdf LONGBLOB NULL;

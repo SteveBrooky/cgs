@@ -1,0 +1,8 @@
+CREATE TABLE cgs_exchange_rates (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, currency CHAR(3) NOT NULL UNIQUE, rate DECIMAL(12,6) NOT NULL, updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE cgs_exchange_rate_history (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, currency CHAR(3) NOT NULL, old_rate DECIMAL(12,6) NULL, new_rate DECIMAL(12,6) NOT NULL, changed_by INT NOT NULL, changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO cgs_exchange_rates(currency,rate) VALUES ('NZD',1);
+ALTER TABLE cgs_suppliers ADD purchasing_currency CHAR(3) NOT NULL DEFAULT 'NZD';
+ALTER TABLE cgs_variants ADD source_currency CHAR(3) NOT NULL DEFAULT 'NZD', ADD source_cost DECIMAL(16,4) NOT NULL DEFAULT 0, ADD freight_nzd DECIMAL(12,2) NOT NULL DEFAULT 0, ADD other_nzd DECIMAL(12,2) NOT NULL DEFAULT 0;
+ALTER TABLE cgs_services ADD source_currency CHAR(3) NOT NULL DEFAULT 'NZD', ADD source_cost DECIMAL(16,4) NOT NULL DEFAULT 0;
+UPDATE cgs_variants SET source_cost=cost;
+UPDATE cgs_services SET source_cost=cost;

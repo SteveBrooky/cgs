@@ -1,0 +1,49 @@
+/* Shared single-line controls: explicitly size native selects for Safari as well as Chromium. */
+.cgs-branded{--cgs-field-height:46px;--cgs-field-border:#b8bfca}
+.cgs-branded input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]),
+.cgs-branded select:not([multiple]):not([size]){
+ display:block;box-sizing:border-box;max-width:100%;height:var(--cgs-field-height);min-height:var(--cgs-field-height);font:inherit;line-height:normal;border:1px solid var(--cgs-field-border);border-radius:5px;background-color:#fff;color:inherit;
+}
+.cgs-branded select:not([multiple]):not([size]){
+ -webkit-appearance:none;appearance:none;width:100%;margin-top:5px;padding:0 34px 0 12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23111d40' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;
+}
+.cgs-branded textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:92px;margin-top:5px;padding:11px 12px;border:1px solid var(--cgs-field-border);border-radius:5px;background:#fff;color:inherit;font:inherit;line-height:1.5;resize:vertical}
+.cgs-branded select:focus-visible,.cgs-branded textarea:focus-visible{outline:3px solid #627ac5;outline-offset:2px}
+.cgs-branded select:disabled,.cgs-branded textarea:disabled{background-color:#eef0f3;opacity:.75}
+
+/* Quotation presentation options: keep native controls and labels together. */
+.cgs-branded .qd-options label.qd-check{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 14px;min-height:28px;cursor:pointer;font-size:15px;line-height:1.4}
+.cgs-branded .qd-options .qd-check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;display:inline-block;flex:0 0 22px;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;accent-color:#e4c900;cursor:pointer}
+.cgs-branded .qd-options .qd-check input:focus-visible{outline:3px solid #627ac5;outline-offset:3px}
+.cgs-branded .qd-options .qd-preview-action{margin:26px 0 8px}
+
+/* Quotation cancellation confirmation. */
+.cgs-branded label.sq-cancel-check{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 14px;min-height:28px;cursor:pointer;font-size:15px;line-height:1.4}
+.cgs-branded .sq-cancel-check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;display:inline-block;flex:0 0 22px;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;accent-color:#e4c900;cursor:pointer}
+.cgs-branded .sq-cancel-check input:focus-visible{outline:3px solid #627ac5;outline-offset:3px}
+
+/* Release confirmation: keep native checkbox and text on the same row. */
+.cgs-branded label.ra-check{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:10px 0 14px;min-height:28px;cursor:pointer;font-size:15px;line-height:1.4}
+.cgs-branded .ra-check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;display:inline-block;flex:0 0 22px;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;accent-color:#e4c900;cursor:pointer}
+.cgs-branded .ra-check input:focus-visible{outline:3px solid #627ac5;outline-offset:3px}
+
+/* Delivery tracking: compact dispatch cards and expandable activities. */
+#dispatch-tracking .dt-dispatch{border:1px solid #dfe3e8;border-radius:7px;margin:12px 0;padding:0 14px}
+#dispatch-tracking summary{cursor:pointer;padding:12px 0;line-height:1.5}
+#dispatch-tracking .dt-title{font-weight:650;margin-right:12px}
+#dispatch-tracking .dt-status{display:inline-block;font-size:13px;color:#545c68;font-weight:500}
+#dispatch-tracking .dt-complete{color:#237344;font-weight:650}
+#dispatch-tracking .dt-overview{display:block;font-size:13px;color:#545c68;margin:3px 0 0 18px}
+#dispatch-tracking .dt-step,#dispatch-tracking .dt-audit{border-top:1px solid #dfe3e8}
+#dispatch-tracking .dt-body{padding:0 0 14px;min-width:0;overflow-wrap:anywhere}
+#dispatch-tracking .dt-body form{max-width:640px}
+#dispatch-tracking .dt-audit p{font-size:13px;overflow-wrap:anywhere}
+#dispatch-tracking summary:focus-visible{outline:2px solid #627ac5;outline-offset:3px}
+
+/* Distinguish individual dispatches, including completed collapsed cards. */
+#dispatch-tracking .dt-dispatch{border-color:#b8c0cb;margin:16px 0;background:#fff}
+#dispatch-tracking .dt-dispatch:not([open]){background:#f1f3f6}
+#dispatch-tracking .dt-dispatch.dt-delivered:not([open]){background:#e7f3e9;border-color:#8ab99a}
+#dispatch-tracking .dt-dispatch.dt-delivered[open]{border-color:#8ab99a}
+#dispatch-tracking .dt-dispatch[open]>summary{border-bottom:1px solid #dfe3e8;margin-bottom:12px}
