@@ -1,0 +1,188 @@
+CGS D3C.2 test results
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+Existing PHP regression scripts: 76 passed, 3 blocked by missing dependencies, 2 live DB fixtures skipped. See results below.
+PHP syntax: 155 files checked before new test; new test and final direct_sales.php also linted.
+PASS bin/test_cash_sale_05121a1.php
+PASS bin/test_cash_sale_05121a2.php
+PASS bin/test_cgs_05121a3.php
+PASS bin/test_cgs_05121a4.php
+PASS bin/test_cgs_05121b1.php
+PASS bin/test_cgs_05121b2a.php
+PASS bin/test_cgs_05121b2b.php
+PASS bin/test_cgs_05121c1.php
+PASS bin/test_cgs_05121c2.php
+PASS bin/test_cgs_0513d1.php
+PASS bin/test_cgs_0513d2.php
+PASS bin/test_cgs_0513d23.php
+PASS bin/test_cgs_0513d3a.php
+PASS bin/test_cgs_0513d3a1.php
+PASS bin/test_cgs_0513d3b1.php
+PASS bin/test_cgs_0513d3b2a.php
+PASS bin/test_cgs_0513d3b2b1.php
+PASS bin/test_cgs_0513d3b2b1a.php
+PASS bin/test_cgs_0513d3b2b1b.php
+PASS bin/test_cgs_0513d3b2b2.php
+PASS bin/test_cgs_0513d3b2b2b.php
+PASS bin/test_cgs_0513d3b2b2e.php
+PASS bin/test_cgs_0513d3b2b3.php
+PASS bin/test_cgs_0513d3b3a.php
+PASS bin/test_cgs_0513d3b3b.php
+PASS bin/test_cgs_0513d3b3c.php
+PASS bin/test_cgs_0513d3b3d.php
+PASS bin/test_cgs_0513d3b4.php
+PASS bin/test_cgs_0513d3b5.php
+PASS bin/test_cgs_0513d3c1.php
+PASS bin/test_cgs_0513d3c1a.php
+PASS bin/test_cgs_0513d3c1a_panels.php
+PASS bin/test_commercial_pricing.php
+PASS bin/test_customer_commercial.php
+PASS bin/test_customer_details.php
+PASS bin/test_customer_workspace.php
+PASS bin/test_customer_workspace_594.php
+PASS bin/test_customers.php
+PASS bin/test_delivery_forecast.php
+PASS bin/test_dispatch.php
+PASS bin/test_dispatch_tracking.php
+PASS bin/test_dispatch_tracking_panel.php
+PASS bin/test_fulfilment.php
+PASS bin/test_goods_receipts.php
+PASS bin/test_inventory.php
+PASS bin/test_order_amendment.php
+PASS bin/test_order_completion.php
+PASS bin/test_order_management.php
+FAIL bin/test_parsett_images.php (255)
+PHP Warning:  require(/tmp/cgs/bin/../vendor/autoload.php): Failed to open stream: No such file or directory in /tmp/cgs/bin/test_parsett_images.php on line 4
+PHP Fatal error:  Uncaught Error: Failed opening required '/tmp/cgs/bin/../vendor/autoload.php' (include_path='.:/usr/share/php') in /tmp/cgs/bin/test_parsett_images.php:4
+Stack trace:
+#0 {main}
+  thrown in /tmp/cgs/bin/test_parsett_images.php on line 4
+PASS bin/test_price_review.php
+PASS bin/test_procurement.php
+PASS bin/test_procurement_controls.php
+PASS bin/test_purchase_order.php
+PASS bin/test_purchasing_authority.php
+PASS bin/test_quotation_document.php
+PASS bin/test_quotation_issue.php
+PASS bin/test_quotation_lines.php
+PASS bin/test_quotation_outcome.php
+PASS bin/test_quotation_revision.php
+PASS bin/test_release_authorisation.php
+PASS bin/test_sales.php
+PASS bin/test_sales_order.php
+PASS bin/test_security_foundation.php
+PASS bin/test_shop_accounts.php
+PASS bin/test_shop_addresses_5102.php
+PASS bin/test_shop_cart.php
+PASS bin/test_shop_catalogue.php
+PASS bin/test_shop_checkout_512.php
+PASS bin/test_shop_commercial_511.php
+PASS bin/test_shop_email.php
+PASS bin/test_shop_links_595.php
+PASS bin/test_shop_product.php
+PASS bin/test_shop_profile_510.php
+PASS bin/test_shop_security_5103.php
+PASS bin/test_stock_allocation.php
+FAIL bin/test_supplier_import.php (255)
+PHP Warning:  require_once(/tmp/cgs/bin/../vendor/autoload.php): Failed to open stream: No such file or directory in /tmp/cgs/bin/test_supplier_import.php on line 7
+PHP Fatal error:  Uncaught Error: Failed opening required '/tmp/cgs/bin/../vendor/autoload.php' (include_path='.:/usr/share/php') in /tmp/cgs/bin/test_supplier_import.php:7
+Stack trace:
+#0 {main}
+  thrown in /tmp/cgs/bin/test_supplier_import.php on line 7
+PASS bin/test_supplier_promotion_5101.php
+PASS bin/test_supplier_promotion_draft.php
+FAIL bin/test_supplier_updates.php (255)
+Stack trace:
+#0 /tmp/cgs/app/supplier_updates.php(8): su_groups()
+#1 /tmp/cgs/bin/test_supplier_updates.php(8): su_compare()
+#2 {main}
+  thrown in /tmp/cgs/app/supplier_updates.php on line 5
+
+PASS: Five balanced panels at stage 1
+PASS: Balanced forms at stage 1
+PASS: Correct expanded panel 1
+PASS: Completed panel count at stage 1
+PASS: Active customer type-ahead and cash option
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Customer advances to products
+PASS: Five balanced panels at stage 2
+PASS: Balanced forms at stage 2
+PASS: Correct expanded panel 2
+PASS: Completed panel count at stage 2
+PASS: Shared product filtering shows SKU input
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Multiple SKU quantities captured
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Remove selected SKU
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Decimal quantity rejected atomically
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Cannot skip delivery
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Products advance to stock and delivery
+PASS: Five balanced panels at stage 3
+PASS: Balanced forms at stage 3
+PASS: Correct expanded panel 3
+PASS: Completed panel count at stage 3
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Delivery advances to freight
+PASS: Five balanced panels at stage 4
+PASS: Balanced forms at stage 4
+PASS: Correct expanded panel 4
+PASS: Completed panel count at stage 4
+PASS: Split freight uses two configured regional charges
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Negative freight rejected
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Manual freight advances to review
+PASS: Five balanced panels at stage 5
+PASS: Balanced forms at stage 5
+PASS: Correct expanded panel 5
+PASS: Completed panel count at stage 5
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Account review created
+PASS: Final total includes GST and overridden freight
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Stale review token rejected
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Stock changes invalidate downstream review
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Product edit invalidates downstream panels
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Delivery edit clears review
+PASS: Collection displays fixed zero freight
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Collection rejects non-zero freight
+PASS: Free threshold applies per shipment
+PASS: Split threshold not applied to combined goods
+PASS: No configured courier suggestion requires manual charge
+PASS: Stage input excludes payment, freight and CSRF
+74 D3C.2 guided workspace checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+
+JavaScript syntax and commercial pricing tests:
+Retail target: PASS
+Trade target: PASS
+Maintain margin: PASS
+Maintain profit: PASS
+Percent increase: PASS
+Percent decrease: PASS
+Fixed delta: PASS
+Common price: PASS
+Invalid target: PASS
+Negative price: PASS
+Zero previous cost: PASS
+Keep: PASS

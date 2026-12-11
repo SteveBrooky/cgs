@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/shop_delivery_settings.php';
+// Quote complete cart units, including whole bundles, using the existing B1 allocation.
+function co_delivery_options(array $summary,array $settings,string $postcode):array {
+ if(!$settings||empty($summary['items_ready'])||empty($summary['rows']))return [];
+ $now=0;$later=0;$nowQty=0;$laterQty=0;
+ foreach($summary['rows'] as $r){$q=(int)$r['qty'];$a=$r['stock']['available']??null;$b=$r['stock']['backorder']??null;$u=(int)$r['unit'];if(!is_int($a)||!is_int($b)||$a<0||$b<0||$a+$b!==$q||$u<=0)return [];$now+=$a*$u;$later+=$b*$u;$nowQty+=$a;$laterQty+=$b;}
+ if($now+$later!==$summary['ex'])return [];
+ $out=[];$add=function(string $key,string $label,array $charges)use(&$out,$summary,$nowQty,$laterQty){$freight=array_sum($charges);$ex=$summary['ex']+$freight;$gst=shop_cart_gst($ex);$out[$key]=['label'=>$label,'charges'=>$charges,'freight'=>$freight,'ex'=>$ex,'gst'=>$gst,'total'=>$ex+$gst,'now_qty'=>$nowQty,'later_qty'=>$laterQty];};
+ $rate=sds_courier_charge($settings,$postcode,$now+$later);
+ if($rate!==null)$add('complete',$laterQty?'Deliver everything together when ready':'Courier delivery',[$rate]);
+ if($nowQty&&$laterQty&&!empty($settings['split_enabled'])){$first=sds_courier_charge($settings,$postcode,$now);$second=sds_courier_charge($settings,$postcode,$later);if($first!==null&&$second!==null)$add('split','Deliver available items now, remainder later',[$first,$second]);}
+ if(!empty($settings['collection_enabled']))$add('collection','Collect the complete order when ready',[0]);
+ return $out;
+}
+function co_delivery_signature(array $d,array $summary,array $option):string {
+ $lines=[];foreach($summary['rows'] as $r)$lines[]=[$r['kind'],$r['id'],$r['variant'],$r['qty'],$r['unit'],$r['stock']['available'],$r['stock']['backorder']];
+ return hash('sha256',serialize([$d['identity'],$d['addresses'],$lines,$option]));
+}
+function co_delivery_render(array $d,array $summary,array $settings,string $token,string $url,bool $paymentReady=false):void {
+ $options=co_delivery_options($summary,$settings,$d['addresses']['delivery']['postcode']);
+ $selected=$d['delivery_selection']['key']??'';if(!isset($options[$selected]))$selected=array_key_first($options);
+ $confirmed=$selected!==null&&($d['delivery_selection']['key']??null)===$selected&&($d['delivery_selection']['signature']??null)===co_delivery_signature($d,$summary,$options[$selected]);
+ ?><div class="placeholder"><h2>Delivery options</h2><p>Delivery to <?=e(implode(', ',array_filter($d['addresses']['delivery'])))?></p><?php if(!$options):?><p>No configured delivery option is available for this order. Please contact CGS or review your address.</p><?php else:$first=$options[array_key_first($options)];?><p><?=e($first['now_qty'])?> item(s) available now · <?=e($first['later_qty'])?> item(s) on backorder. Complete bundles count as one item. Stock is indicative and not reserved.</p><form id="checkout-delivery-form" method="post" action="<?=e($url)?>"><input type="hidden" name="cart_token" value="<?=e($token)?>"><fieldset class="checkout-address"><legend>Choose your delivery arrangement</legend><?php foreach($options as $key=>$o):?><input type="hidden" name="delivery_quote[<?=e($key)?>]" value="<?=e(co_delivery_signature($d,$summary,$o))?>"><label class="delivery-choice"><input type="radio" name="delivery_key" value="<?=e($key)?>" <?=$key===$selected?'checked':''?> required><span><strong><?=e($o['label'])?></strong><br>Delivery incl. GST: <?=e(shop_cart_money($o['freight']+shop_cart_gst($o['freight'])))?> · Order total incl. GST: <?=e(shop_cart_money($o['total']))?><?php if($key==='split'):?><br>First shipment ex GST: <?=e(shop_cart_money($o['charges'][0]))?> · Second shipment ex GST: <?=e(shop_cart_money($o['charges'][1]))?><?php endif;?></span></label><?php endforeach;?></fieldset></form><?php if($confirmed):$o=$options[$selected];?><h3>Order summary — delivery confirmed</h3><dl class="delivery-totals"><dt>Products ex GST</dt><dd><?=e(shop_cart_money($summary['ex']))?></dd><?php foreach($o['charges'] as $i=>$charge):?><dt><?=count($o['charges'])>1?'Delivery '.($i+1):'Delivery'?> ex GST</dt><dd><?=e(shop_cart_money($charge))?></dd><?php endforeach;?><dt>GST (15%)</dt><dd><?=e(shop_cart_money($o['gst']))?></dd><dt><strong>Total incl. GST</strong></dt><dd><strong><?=e(shop_cart_money($o['total']))?></strong></dd></dl><?php elseif(isset($d['delivery_selection'])):?><p>Order details or delivery charges have changed. Confirm your delivery option again.</p><?php endif;endif;?><p class="fine">No order has been placed, no stock reserved and no payment taken. Order submission is not yet available.</p><div class="checkout-actions"><?php if($options):?><button form="checkout-delivery-form" class="btn <?=($confirmed&&$paymentReady)?'secondary':'primary'?>" name="action" value="delivery">Confirm delivery</button><?php endif;?><?php if($confirmed&&$paymentReady):?><a class="btn primary" href="<?=e($url.'&step=payment')?>">Continue to payment</a><?php endif;?><a class="btn secondary" href="<?=e($url.'&step=prepared')?>">Back to address confirmation</a><a class="btn secondary" href="<?=e(shop_url('cart'))?>">Back to cart</a></div></div><?php
+}

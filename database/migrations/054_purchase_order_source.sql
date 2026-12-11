@@ -1,0 +1,1 @@
+ALTER TABLE cgs_purchase_orders ADD COLUMN source_sales_order_id BIGINT UNSIGNED NULL, ADD KEY idx_po_source_sales_order (source_sales_order_id), ADD CONSTRAINT fk_po_source_sales_order FOREIGN KEY (source_sales_order_id) REFERENCES cgs_sales_orders(id);

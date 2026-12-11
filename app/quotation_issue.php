@@ -14,7 +14,8 @@ function qi_review(array $q,array $rows,array $s,array $customer, string $today)
     }
     if(trim((string)($saved['name']??''))==='') $errors[]='Enter a customer name.';
     $contact=$snap['contact']??[];
-    if(!array_filter([$saved['email']??'', $saved['phone']??'', $contact['email']??'', $contact['phone']??'', $contact['mobile']??''],fn($v)=>trim((string)$v)!=='')) $errors[]='Enter a customer or selected contact email or phone before issuing. Save the draft customer details again.';
+    if(sq_is_cash($customer)&&trim((string)($contact['name']??''))==='')$errors[]='Enter the Cash Sale purchaser name in Customer and quotation details, then save.';
+    if(!array_filter([$saved['email']??'', $saved['phone']??'', $contact['email']??'', $contact['phone']??'', $contact['mobile']??''],fn($v)=>trim((string)$v)!=='')) $errors[]=sq_is_cash($customer)?'Enter the purchaser email or phone in Customer and quotation details, then save.':'Enter a customer or selected contact email or phone before issuing. Save the draft customer details again.';
     if ($q['quote_date']>$today || $q['valid_until']<$today || $q['valid_until']<$q['quote_date']) $errors[]='Check quotation date and validity before issuing.';
     foreach(['legal_name','trading_name','address','quotation_terms'] as $k) if(trim((string)($s[$k]??''))==='') $errors[]='Company settings missing: '.str_replace('_',' ',$k).'.';
     if(trim((string)($s['email']??''))==='' && trim((string)($s['phone']??''))==='') $errors[]='Enter a company email or phone.';
@@ -37,7 +38,7 @@ function qi_context(PDO $p,array $q,bool $lock=false):array {
     $rows=cw_rows($p,'SELECT * FROM cgs_quotation_lines WHERE quotation_id=? ORDER BY position,id'.$suffix,[$q['id']]);
     $review=qi_review($q,$rows,$s,$c,date('Y-m-d'));
     // Verify the saved address/contact snapshot still represents active selected records.
-    if($c){try{
+    if($c&&!sq_is_cash($c)){try{
       $cid=(int)$q['customer_id'];
       $fresh=json_decode(sq_snapshot($c,sq_pick($p,$cid,$q['contact_id']===null?null:(int)$q['contact_id'],'contact'),sq_pick($p,$cid,$q['billing_address_id']===null?null:(int)$q['billing_address_id'],'billing'),sq_pick($p,$cid,$q['delivery_address_id']===null?null:(int)$q['delivery_address_id'],'delivery')),true,512,JSON_THROW_ON_ERROR);
       $saved=json_decode($q['customer_snapshot'],true,512,JSON_THROW_ON_ERROR);

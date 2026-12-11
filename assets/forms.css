@@ -47,3 +47,38 @@
 #dispatch-tracking .dt-dispatch.dt-delivered:not([open]){background:#e7f3e9;border-color:#8ab99a}
 #dispatch-tracking .dt-dispatch.dt-delivered[open]{border-color:#8ab99a}
 #dispatch-tracking .dt-dispatch[open]>summary{border-bottom:1px solid #dfe3e8;margin-bottom:12px}
+
+/* Settings workspace: native, independently expandable panels. */
+.cgs-branded .settings-panel{padding:0 24px}
+.cgs-branded .settings-panel>summary{cursor:pointer;font-size:20px;font-weight:700;line-height:1.4;padding:16px 0}
+.cgs-branded .settings-panel>summary:focus-visible{outline:3px solid #627ac5;outline-offset:3px}
+.cgs-branded .settings-panel[open]{padding-bottom:24px}
+.cgs-branded .settings-panel[open]>summary{border-bottom:1px solid #dfe3e8;margin-bottom:16px}
+.cgs-branded .settings-panel label.settings-check{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:10px 0 14px;min-height:28px;cursor:pointer;font-size:15px;line-height:1.4}
+.cgs-branded .settings-panel .settings-check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;display:inline-block;flex:0 0 22px;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;accent-color:#e4c900;cursor:pointer}
+
+/* Delivery workspace collapsible panels */
+.cgs-branded .ff-panel>summary{cursor:pointer;font-size:20px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.cgs-branded .ff-panel[open]>summary{margin-bottom:16px;border-bottom:1px solid #dfe3e8;padding-bottom:10px}
+.cgs-branded .ff-panel>summary:focus-visible{outline:3px solid #627ac5;outline-offset:4px}
+.cgs-branded .ff-summary-status{font-size:14px;font-weight:500;color:#586479;margin-left:12px}
+.cgs-branded .ff-release-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.cgs-branded .ff-release-action{border:1px solid #dfe3e8;border-radius:6px;padding:12px;min-width:0}
+
+/* Guided fulfilment — informational, never authorises a transaction. */
+.cgs-branded .ff-guide{border-top:1px solid #dfe3e8;margin:16px 0;padding-top:12px}
+.cgs-branded .ff-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;list-style:none;padding:0}
+.cgs-branded .ff-steps li{border:1px solid #dfe3e8;border-radius:6px;padding:10px;font-weight:600;min-width:0}
+.cgs-branded .ff-steps li.ff-step-done{background:#e7f3e9;border-color:#8ab99a;color:#17482a}
+.cgs-branded .ff-steps small{display:block;font-weight:400;margin-top:4px}
+.cgs-branded .ff-next{border:1px solid #c3ad00;border-left:5px solid #e4c900;padding:12px;border-radius:6px}
+.cgs-branded .ff-next-link{display:inline-block;background:#ffdf00;color:#111;padding:8px 14px;border-radius:5px;font-weight:600}
+.cgs-branded .ff-queues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0 18px}
+.cgs-branded a.ff-queue{display:flex;flex-direction:column;gap:4px;border:1px solid #c8ced8;border-radius:6px;padding:14px;color:#1c2533;text-decoration:none;background:#fff}
+.cgs-branded a.ff-queue strong{font-size:26px;line-height:1.2}
+.cgs-branded a.ff-queue-active,.cgs-branded a.ff-queue:hover{border-color:#9b8800;background:#fff8d2}
+
+.cgs-branded button:disabled{background:#e4e7eb;color:#5c6470;cursor:not-allowed;opacity:.75}
+#order-completion .dt-title{font-weight:650;margin-right:12px}
+#order-completion .dt-status{font-size:13px;color:#545c68}
+#order-completion .dt-delivered .dt-status{color:#21673b}

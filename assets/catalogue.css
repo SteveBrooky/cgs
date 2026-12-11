@@ -1,1 +1,15 @@
 .cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}.cat-tabs a{background:white;border:1px solid #cdd1d8;border-radius:5px;padding:9px 12px;color:#111d40;text-decoration:none}.cat-tabs a.selected,.cat-tabs a:hover{background:#ffe000;border-color:#d4bd00}.cat-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 20px}.cat-fields select,.cat-fields textarea{display:block;width:100%;border:1px solid #b8bfca;border-radius:5px;padding:11px;font:inherit;margin-top:5px;background:white}.cat-photo{width:100%;height:190px;object-fit:contain;margin-bottom:12px}.scroll td{min-width:95px;vertical-align:top}.scroll th{font-size:13px}
+
+/* SKU workspace: saved commercial status and native expandable sections. */
+.cgs-branded .sku-section{border:1px solid #dfe3e8;border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+.cgs-branded .sku-section>summary{cursor:pointer;font-weight:700;font-size:17px;line-height:1.5}
+.cgs-branded .sku-section[open]>summary{border-bottom:1px solid #dfe3e8;padding-bottom:10px;margin-bottom:12px}
+.cgs-branded .sku-section>summary:focus-visible{outline:3px solid #627ac5;outline-offset:3px}
+.cgs-branded .sku-visibility{border:1px solid #cdd1d8;border-radius:6px;padding:12px;margin:12px 0;background:#f5f6f7}
+.cgs-branded .sku-visibility small,.cgs-branded .sku-metrics small{display:block;color:#505966}
+.cgs-branded .sku-live{background:#e7f3e9;border-color:#8ab99a;color:#17482a}
+.cgs-branded .sku-off{background:#fff4d8;border-color:#d5b35e;color:#704b00}
+.cgs-branded .sku-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.cgs-branded .sku-metrics>div{background:#f5f6f7;border-radius:6px;padding:12px}
+.cgs-branded .sku-metrics strong{display:block;font-size:21px}
+.cgs-branded .sku-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}

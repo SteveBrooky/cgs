@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../app/shop_catalogue.php';
+$n=0;
+function check_shop(bool $ok,string $message):void {global $n;if(!$ok)throw new RuntimeException($message);$n++;}
+check_shop(shop_search_term(' flags ')==='flags','Trim search');
+check_shop(shop_search_term(['flags'])==='','Reject array');
+check_shop(shop_search_term(str_repeat('a',241))==='','Bound search');
+check_shop(shop_search_pattern('a%_!')==='%a!%!_!!%','Escape LIKE');
+check_shop(shop_category_key('bundles')==='bundles','Bundle category');
+check_shop(shop_category_key('12')==='12','Numeric category');
+check_shop(shop_category_key('1 OR 1=1')==='','Reject invalid category');
+check_shop(shop_category_key(['1'])==='','Reject array category');
+check_shop(shop_page_number('3')===3,'Page 3');
+check_shop(shop_page_number('-1')===1,'Reject negative page');
+check_shop(shop_page_number(['1'])===1,'Reject array page');
+check_shop(shop_price_label(['min_price'=>'10.00','max_price'=>'10.00','unpriced'=>0])===['main'=>'$11.50 incl. GST','secondary'=>'$10.00 ex GST'],'Single price');
+check_shop(shop_price_label(['min_price'=>'10.00','max_price'=>'12.00','unpriced'=>0])['main']==='From $11.50 incl. GST','Variant range');
+check_shop(shop_price_label(['min_price'=>null,'max_price'=>0,'unpriced'=>1])['main']==='Price on enquiry','No zero price');
+check_shop(str_contains(shop_price_label(['min_price'=>'10.00','max_price'=>'10.00','unpriced'=>1])['secondary'],'Some options by enquiry'),'Mixed price');
+check_shop(shop_price_label(['min_price'=>'0.10','max_price'=>'0.10','unpriced'=>0])['main']==='$0.12 incl. GST','GST cent rounding');
+check_shop(str_contains(shop_product_visible(),"p.status='active'")&&str_contains(shop_product_visible(),'c.active=1')&&str_contains(shop_product_visible(),'v.active=1'),'Product eligibility');
+check_shop(str_contains(shop_bundle_visible(),'NOT EXISTS')&&str_contains(shop_bundle_visible(),'b.active=1'),'Bundle eligibility');
+$html=file_get_contents(__DIR__.'/../shop/index.php');
+check_shop(!str_contains($html,'class="benefits"'),'Remove benefit strip');
+check_shop(!str_contains($html,'Trading brand of'),'Public footer');
+check_shop(!str_contains(file_get_contents(__DIR__.'/../index.php'),'Trading brand of'),'Staff footer');
+check_shop(str_contains($html,"form-action 'self'"),'GET search form CSP');
+check_shop(str_contains($html,"['GET','HEAD','POST']") && str_contains($html,"if(\$page!=='cart')") && str_contains($html,"shop_cart_token_valid"),'POST restricted to CSRF-protected cart');
+check_shop(shop_search_groups('Solid flags')===[['solid'],['flag','flags']],'Non-contiguous words');
+check_shop(shop_search_groups('  RED   FLAGGS ')===[['red'],['flag','flags']],'Case and known typo');
+check_shop(shop_search_groups('colour')===[['color','colour']],'NZ spelling');
+check_shop(shop_search_groups('flag poles')===[['flag','flags'],['pole','flagstick','flag stick']],'Pole synonym');
+check_shop(shop_search_groups('ABC-123')===[['abc-123']],'Preserve SKU punctuation');
+check_shop(shop_search_groups('solid solid')===[['solid']],'Deduplicate terms');
+check_shop(shop_search_groups('')===[],'Empty search');
+echo "$n shop catalogue checks passed. No database writes performed.\n";

@@ -1,0 +1,12 @@
+PHP 505 checks passed across 11 scripts. 9 Chromium fixture assertions passed. 13 synthetic SQLite query tests passed using adaptations for MySQL conversion/collation/functions. No live MySQL or end-to-end application browser test. PHP lint passed for all changed/new PHP files.
+test_cgs_0513d3c3a.php: 47 D3C.3a checks passed (mock PDO, HTML, validation and existing workflow helpers; no live database).
+test_cgs_0513d3c3.php: 107 D3C.3 address, payment and handover checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+test_cgs_0513d3c2.php: 76 D3C.2 guided workspace checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+test_cgs_0513d3c1a.php: 34 combined direct sale and workflow checks passed (mock PDO and HTML; no live database).
+test_cgs_0513d3c1a_panels.php: 20 combined panel rendering checks passed (no live database).
+test_quotation_lines.php: 58 tests, 0 failures
+test_release_authorisation.php: 37 release authorisation checks passed. No database writes performed.
+test_order_amendment.php: 31 tests, 0 failures
+test_order_completion.php: 26 order completion checks passed. No database writes performed.
+test_sales_order.php: 35 tests, 0 failures
+test_order_management.php: 34 tests, 0 failures

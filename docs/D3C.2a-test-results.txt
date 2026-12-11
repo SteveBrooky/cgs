@@ -1,0 +1,23 @@
+CGS 0.5.13-D3C.2a test summary
+
+Executed in build environment (CLI only, mock PDO / no live MySQL acceptance):
+- php bin/test_cgs_0513d3c2.php
+- php bin/test_cgs_0513d3c1a.php
+- php bin/test_cgs_0513d3c1a_panels.php
+- php bin/test_quotation_lines.php
+
+Results:
+- 76 D3C.2 guided workspace checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+- 34 combined direct sale and workflow checks passed (mock PDO and HTML; no live database).
+- 20 combined panel rendering checks passed (no live database).
+- 58 quotation line tests passed, 0 failures.
+
+Additional coverage added in this refinement:
+- compact inline selected-item update row present in panel 2;
+- aligned review totals table footer present in panel 5.
+
+Not performed in build environment:
+- live browser acceptance;
+- live MySQL / PDO MySQL transactional order creation;
+- Delivery handover end-to-end in TEST;
+- Composer-dependent supplier tests.

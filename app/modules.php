@@ -2,7 +2,7 @@
 return [
 'dashboard'=>['Dashboard',['sales','delivery','operations'],'Business overview'],
 'sales'=>['Sales',['sales'],'Quotations, negotiated prices and manual orders'],
-'customers'=>['Customers',['sales'],'Customer accounts and trade applications'],
+'customers'=>['Customers',['sales'],'Customer details and commercial arrangements'],
 'products'=>['Products',['operations','sales'],'Catalogue, variants, bundles and pricing'],
 'inventory'=>['Inventory',['operations','delivery'],'Stock balances, receipts and allocations'],
 'procurement'=>['Procurement',['operations'],'Supplier and production orders'],

@@ -1,0 +1,4 @@
+# CGS 0.5.13-D3C.3
+Baseline: D3C.2a including corrected version banner. No SQL migrations. Address choices and optional inline address saving; payment method agreement and Delivery handover with existing explicit payment verification. No live card processing or automatic payment receipt. No environment settings included.
+
+Validation: 332 PHP checks across six suites, syntax checks, JavaScript syntax check. Mock/CLI tests only; browser and live MySQL acceptance outstanding. TEST first, then promote same ZIP to Dev after acceptance. Verify baseline checksum before overwriting; if release already installed verify release checksum instead. Back up source and database before functional tests. Do not override mismatched baseline files without reviewing differences. Verify all release checksums after extraction and run the six test scripts listed in D3C.3-test-results.txt. Compare application files and migration registers before committing.

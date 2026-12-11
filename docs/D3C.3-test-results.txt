@@ -1,0 +1,344 @@
+=== bin/test_cgs_0513d3c3.php ===
+PASS: Delivery-only customer defaults to explicit same-address option
+PASS: No delivery address opens manual entry
+PASS: Collection with no billing address opens manual entry
+PASS: Existing default billing retained
+PASS: Delivery-only address presents same and alternate choices
+PASS: Manual delivery inputs rendered
+PASS: Cash Sale never offers customer address saving
+PASS: Manual data and unticked save preference retained
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Stored delivery reused as billing without master record writes
+PASS: Both address snapshots identical when reuse selected
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: New address with same billing progresses to freight
+PASS: New delivery address copied to billing and rated by postcode
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Delivery instructions reach order handover notes
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Missing town identifies delivery address
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Invalid NZ postcode blocked
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Missing billing error identifies field
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Forged use-delivery choice blocked for collection
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Collection accepts billing-only entry
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts cash
+PASS: Payment preference retained: cash
+PASS: No funds recorded; account exception only: cash
+PASS: Unpaid handover focuses payment controls: cash
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts eftpos
+PASS: Payment preference retained: eftpos
+PASS: No funds recorded; account exception only: eftpos
+PASS: Unpaid handover focuses payment controls: eftpos
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts card
+PASS: Payment preference retained: card
+PASS: No funds recorded; account exception only: card
+PASS: Unpaid handover focuses payment controls: card
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts bank_transfer
+PASS: Payment preference retained: bank_transfer
+PASS: No funds recorded; account exception only: bank_transfer
+PASS: Unpaid handover focuses payment controls: bank_transfer
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts prepay
+PASS: Payment preference retained: prepay
+PASS: No funds recorded; account exception only: prepay
+PASS: Unpaid handover focuses payment controls: prepay
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Payment review accepts account
+PASS: Payment preference retained: account
+PASS: No funds recorded; account exception only: account
+PASS: Validated delivery-only address can supply billing
+PASS: Stored billing selection must be billing enabled
+PASS: Other customer address rejected
+PASS: Inactive address rejected
+PASS: Reuse for sale only does not modify customer
+PASS: Explicit opt-in enables billing for stored delivery address
+PASS: New shared address saved once with both purposes
+PASS: New one-off address not saved
+PASS: No writes for sale-only reuse
+PASS: Explicit saved reuse only enables billing on correct customer
+PASS: New address inserted exactly once
+PASS: Both purposes enabled; no default overwritten
+PASS: Customer and address data correctly bound
+PASS: Address saves audited to actual staff actor
+PASS: Opted-in address instructions are saved with new address
+PASS: Identical active address with same purposes is not duplicated
+PASS: Address persistence requires order transaction
+PASS: Cash Sale same-address option works
+PASS: Forged Cash Sale save rejected
+PASS: Cash Sale cannot select saved customer address
+PASS: Cash Sale master record never written
+PASS: Delivery suggests verification method: cash_verified
+PASS: Explicit verification accepts cash_verified
+PASS: Cannot record without verification confirmation: cash_verified
+PASS: Delivery suggests verification method: eftpos_verified
+PASS: Explicit verification accepts eftpos_verified
+PASS: Cannot record without verification confirmation: eftpos_verified
+PASS: Delivery suggests verification method: card_verified
+PASS: Explicit verification accepts card_verified
+PASS: Cannot record without verification confirmation: card_verified
+PASS: Delivery suggests verification method: bank
+PASS: Explicit verification accepts bank
+PASS: Cannot record without verification confirmation: bank
+PASS: Existing non-direct payment default preserved
+107 D3C.3 address, payment and handover checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+=== bin/test_cgs_0513d3c2.php ===
+PASS: Five balanced panels at stage 1
+PASS: Balanced forms at stage 1
+PASS: Correct expanded panel 1
+PASS: Completed panel count at stage 1
+PASS: Active customer type-ahead and cash option
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Customer advances to products
+PASS: Five balanced panels at stage 2
+PASS: Balanced forms at stage 2
+PASS: Correct expanded panel 2
+PASS: Completed panel count at stage 2
+PASS: Shared product filtering shows SKU input
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Multiple SKU quantities captured
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Remove selected SKU
+PASS: Selected item row uses compact inline update layout
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Decimal quantity rejected atomically
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Cannot skip delivery
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Products advance to stock and delivery
+PASS: Five balanced panels at stage 3
+PASS: Balanced forms at stage 3
+PASS: Correct expanded panel 3
+PASS: Completed panel count at stage 3
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Delivery advances to freight
+PASS: Five balanced panels at stage 4
+PASS: Balanced forms at stage 4
+PASS: Correct expanded panel 4
+PASS: Completed panel count at stage 4
+PASS: Split freight uses two configured regional charges
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Negative freight rejected
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Manual freight advances to review
+PASS: Five balanced panels at stage 5
+PASS: Balanced forms at stage 5
+PASS: Correct expanded panel 5
+PASS: Completed panel count at stage 5
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Account review created
+PASS: Final total includes GST and overridden freight
+PASS: Review totals align in table footer
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Stale review token rejected
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Stock changes invalidate downstream review
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Product edit invalidates downstream panels
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Delivery edit clears review
+PASS: Collection displays fixed zero freight
+PASS: POST leaves no open transaction
+PASS: No order/payment writes during preparation
+PASS: Collection rejects non-zero freight
+PASS: Free threshold applies per shipment
+PASS: Split threshold not applied to combined goods
+PASS: No configured courier suggestion requires manual charge
+PASS: Stage input excludes payment, freight and CSRF
+76 D3C.2 guided workspace checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+=== bin/test_cgs_0513d3c1a.php ===
+PASS: Prepayment does not imply receipt
+PASS: Account order at remaining credit limit permitted
+PASS: Credit limit exceeded by one cent
+PASS: Credit hold blocks account
+PASS: Cash Sale cannot purchase on account
+PASS: Inactive customer blocked
+PASS: Invalid payment method blocked
+PASS: Trade pricing and freight GST reconcile
+PASS: Account terms snapshot
+PASS: Stock demand excludes freight
+PASS: Customer contact snapshot
+PASS: Customer, catalogue, address and credit reads locked
+PASS: Collection freight blocked
+PASS: Empty order rejected
+PASS: Reserve available stock only
+PASS: Actual staff actor attributed
+PASS: Direct order requires staff actor
+PASS: Confirmation HTML identifies direct sale
+PASS: Unpaid direct sale cannot release
+PASS: Account direct sale clears payment requirement only
+PASS: Pre-confirmation assessment deducts other reservations
+PASS: Direct order defaults to complete delivery
+PASS: Direct split preference saved and enforced
+PASS: Agreed split arrangement appears in confirmation HTML
+PASS: Split rejected when all units available
+PASS: Split rejected when nothing available
+PASS: Collection waits for complete order
+PASS: Existing direct orders retain previous rules
+PASS: Payment cleared focuses release
+PASS: Authorised focuses dispatch
+PASS: Fully dispatched focuses completion
+PASS: Completed order has no active panel
+PASS: Direct complete delivery blocks short stock
+PASS: Direct split delivery releases available two units only
+34 combined direct sale and workflow checks passed (mock PDO and HTML; no live database).
+=== bin/test_cgs_0513d3c1a_panels.php ===
+PASS: Payment before release
+PASS: Release expanded
+PASS: Payment collapsed
+PASS: Authorise first
+PASS: Balanced details
+PASS: Balanced forms
+PASS: Separate audit
+PASS: Held order cannot authorise
+PASS: Blockers visible
+PASS: Already authorised
+PASS: Post-dispatch account payment retained
+PASS: Role restrictions preserved
+PASS: Simulation distinct
+PASS: Feedback visible
+PASS: Full payment closes payment panel and opens release
+PASS: Authorised order closes both previous panels
+PASS: Outstanding payment opens payment panel
+PASS: Payment error stays visible in payment panel
+PASS: Release error opens release rather than payment
+PASS: Completed panels collapsed but corrections retained
+20 combined panel rendering checks passed (no live database).
+=== bin/test_quotation_lines.php ===
+Retail price: PASS
+Trade price: PASS
+Trade fallback: PASS
+Zero trade preserved: PASS
+Decimal shorthand: PASS
+Negative rejected: PASS
+Zero quantity rejected: PASS
+Fractional SKU rejected: PASS
+Fractional bundle rejected: PASS
+Fractional service rejected: PASS
+Fractional custom rejected: PASS
+Decimal notation rejected: PASS
+Whole quantity accepted: PASS
+Bulk selection: PASS
+Bulk decimal rejected: PASS
+Empty bulk rejected: PASS
+Stored whole quantity display: PASS
+Legacy fractional display: PASS
+Per-order quantity rejected: PASS
+Excess precision rejected: PASS
+Line rounding: PASS
+Subtotal and heading excluded: PASS
+Cost subtotal: PASS
+GST: PASS
+Total: PASS
+Empty quotation: PASS
+Comment excluded from totals: PASS
+Reorder permutation: PASS
+Reorder duplicate rejected: PASS
+Reorder foreign id rejected: PASS
+Reorder missing id rejected: PASS
+Reorder malformed rejected: PASS
+Move up: PASS
+Move down: PASS
+Move boundary: PASS
+Foreign move rejected: PASS
+Invalid direction rejected: PASS
+Both text types: PASS
+Discount zero: PASS
+Discount 100 accepted: PASS
+Discount over 100 rejected: PASS
+Negative discount rejected: PASS
+Excess discount precision rejected: PASS
+Gross before discounts: PASS
+Line discount: PASS
+Overall discount after line discount: PASS
+Discounted net: PASS
+Discounted GST: PASS
+Discounted total: PASS
+Gross profit after discounts: PASS
+Gross margin after discounts: PASS
+Zero revenue margin undefined: PASS
+Target margin price rounded up: PASS
+Target accounts for line discount: PASS
+Invalid target rejected: PASS
+New loss needs acknowledgement: PASS
+Acknowledged loss permitted: PASS
+Improved existing loss permitted: PASS
+58 tests, 0 failures
+=== bin/test_release_authorisation.php ===
+PASS: Prepaid blocked without evidence
+PASS: Partial payment blocked
+PASS: Cumulative payment not added twice
+PASS: Full payment clear
+PASS: Payment not release
+PASS: Explicit authorisation
+PASS: Hold revokes approval
+PASS: Lift requires fresh approval
+PASS: Hold persists across amendment
+PASS: Changed order requires payment reconfirmation
+PASS: Customer amendment requires fresh approval
+PASS: Credit hold blocks paid order
+PASS: Inactive customer blocked
+PASS: Unknown terms fail closed
+PASS: Deposit terms clear after full payment
+PASS: Deposit alone not enough
+PASS: Approved account without payment
+PASS: Changed account terms blocked
+PASS: Withdrawn account approval blocked
+PASS: Valid payment accepted
+PASS: Reject invalid paid
+PASS: Reject invalid payment_date
+PASS: Reject invalid method
+PASS: Reject invalid reference
+PASS: Reject invalid last_event
+PASS: Reject invalid approval_key
+PASS: Reject invalid confirm_action
+PASS: Reject unpaid release
+PASS: Authorisation bound to customer version
+PASS: Reject stock blocker
+PASS: Payment correction revokes release
+PASS: Payment notes optional
+PASS: Outstanding amount adds to verified total
+PASS: Additional overpayment blocked
+PASS: Correction uses replacement total
+PASS: Existing approval not effective without full allocation
+PASS: Release reason still required
+37 release authorisation checks passed. No database writes performed.

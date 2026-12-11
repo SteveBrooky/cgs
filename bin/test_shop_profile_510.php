@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+require __DIR__.'/../app/shop_accounts.php';
+$n=0;function ck(bool $v,string $m):void{global $n;if(!$v)throw new RuntimeException($m);$n++;}
+function reject(callable $f):void{try{$f();}catch(InvalidArgumentException){ck(true,'rejected');return;}ck(false,'expected rejection');}
+class ProfilePDO extends PDO {
+ public array $calls=[];public bool $tx=false;public bool $committed=false;public bool $rolled=false;public array $row=[];
+ public function __construct(){}public function beginTransaction():bool{return $this->tx=true;}public function inTransaction():bool{return $this->tx;}public function commit():bool{$this->tx=false;return $this->committed=true;}public function rollBack():bool{$this->tx=false;return $this->rolled=true;}public function prepare(string $query,array $options=[]):PDOStatement|false{return new ProfileStatement($this,$query);}
+}
+class ProfileStatement extends PDOStatement {public function __construct(private ProfilePDO $p,private string $sql){}public function execute(?array $params=null):bool{$this->p->calls[]=[$this->sql,$params];return true;}public function fetch(int $mode=PDO::FETCH_DEFAULT,int $cursorOrientation=PDO::FETCH_ORI_NEXT,int $cursorOffset=0):mixed{return $this->p->row?:false;}}
+$a=['id'=>7,'auth_version'=>3,'status'=>'active','customer_status'=>'active','email_verified_at'=>'2026-12-06','customer_id'=>10,'contact_id'=>20,'contact_is_primary'=>1,'pricing_entitlement'=>'retail','payment_arrangement'=>'prepaid','credit_approved_at'=>null,'organisation'=>'Original','name'=>'Original Name','email'=>'login@example.com','contact_phone'=>'','contact_email'=>'','contact_version'=>2,'customer_version'=>4];
+$post=['contact_name'=>' Corrected ','contact_phone'=>'123','contact_email'=>'CONTACT@example.com','customer_name'=>'New organisation','contact_version'=>'2','customer_version'=>'4','customer_id'=>999,'contact_id'=>999,'pricing_entitlement'=>'trade','payment_arrangement'=>'account','email'=>'other@example.com'];
+ck(sp_allowed($a)&&sp_can_rename($a),'eligible retail');foreach(['status'=>'disabled','customer_status'=>'hold','email_verified_at'=>null,'customer_id'=>null,'contact_id'=>null] as $key=>$value)ck(!sp_allowed(array_replace($a,[$key=>$value])),'eligibility '.$key);
+foreach(['contact_is_primary'=>0,'pricing_entitlement'=>'trade','payment_arrangement'=>'account','credit_approved_at'=>'2026-12-06'] as $key=>$value)ck(!sp_can_rename(array_replace($a,[$key=>$value])),'rename restricted '.$key);
+ck(sp_values($post)===['Corrected','123','contact@example.com'],'normalise profile');foreach(['contact_name'=>'','contact_phone'=>str_repeat('1',81),'contact_email'=>'bad'] as $key=>$value)reject(fn()=>sp_values(array_replace($post,[$key=>$value])));
+$p=new ProfilePDO;$p->row=$a;$session=['account_id'=>7,'account_version'=>3,'cart'=>[1]];ck(sp_save($p,$post,$session)==='Your details have been saved.','save');ck($p->committed&&count($p->calls)===4,'transaction plus audit');ck(str_contains($p->calls[0][0],'FOR UPDATE')&&$p->calls[0][1]===[7],'locked authenticated account');ck($p->calls[1][1]===['Corrected','123','contact@example.com',20,10],'ignore submitted IDs');ck($p->calls[2][1]===['New organisation',10],'rename own master');ck(!str_contains($p->calls[2][0],'pricing_entitlement')&&!str_contains($p->calls[2][0],'payment_arrangement'),'no commercial writes');ck($session['cart']===[1],'cart unchanged');
+$p=new ProfilePDO;$p->row=array_replace($a,['pricing_entitlement'=>'trade']);sp_save($p,$post,$session);ck(count($p->calls)===3,'commercial name not changed');
+foreach([['contact_version'=>'1'],['customer_version'=>'1']] as $stale){$p=new ProfilePDO;$p->row=$a;reject(function()use($p,$post,$stale,&$session){sp_save($p,array_replace($post,$stale),$session);});ck($p->rolled&&count($p->calls)===1,'stale no writes');}
+$p=new ProfilePDO;$p->row=$a;$empty=[];reject(function()use($p,$post,&$empty){sp_save($p,$post,$empty);});ck($p->rolled&&!$p->calls,'anonymous no writes');
+$p=new ProfilePDO;$p->row=array_replace($a,['auth_version'=>4]);reject(function()use($p,$post,&$session){sp_save($p,$post,$session);});ck($p->rolled&&count($p->calls)===1,'invalidated session no writes');
+function e(mixed $x):string{return htmlspecialchars((string)$x,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}function shop_url(string $p):string{return '/shop/?page='.$p;}
+$_GET=['flow'=>'details'];ob_start();sp_render(array_replace($a,['name'=>'<script>']),str_repeat('a',64));$html=ob_get_clean();ck(str_contains($html,'&lt;script&gt;')&&!str_contains($html,'<script>'),'escaped display');ck(str_contains($html,'name="cart_token"')&&str_contains($html,'name="contact_version"'),'form security fields');ck(!str_contains($html,'name="customer_id"')&&!str_contains($html,'name="pricing_entitlement"'),'no editable ID or entitlement');
+$front=file_get_contents(__DIR__.'/../shop/index.php');ck(strpos($front,'shop_cart_token_valid($_POST')<strpos($front,'sa_post(shop_db()'),'CSRF before mutation');
+echo "$n profile checks passed (PDO doubles and rendered HTML, no live database writes).\n";

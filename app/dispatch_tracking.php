@@ -22,7 +22,7 @@ function dt_post(array $u):never{
  $p->prepare('INSERT INTO cgs_dispatch_tracking_events(dispatch_id,actor_id,event_type,courier,tracking_number,tracking_url,notes) VALUES (?,?,?,?,?,?,?)')->execute([$id,$u['id'],$type,$v['courier'],$v['tracking_number'],$v['tracking_url'],$v['notes']]);$p->commit();$_SESSION['dt_notice']='Delivery information saved.';
  }catch(Throwable $ex){if($p->inTransaction())$p->rollBack();if(!$ex instanceof InvalidArgumentException)error_log((string)$ex);$_SESSION['dt_error']=$ex instanceof InvalidArgumentException?$ex->getMessage():'Unable to save delivery information.';}
  if($order&&isset($id)){$_SESSION['dt_focus']=['order'=>$order,'dispatch'=>$id,'type'=>is_string($_POST['event_type']??null)?$_POST['event_type']:'','error'=>isset($_SESSION['dt_error'])];}
- header('Location: '.ff_link($order?['order'=>$order]:[]).'#dispatch-tracking',true,303);exit;
+ header('Location: '.ff_link($order?['order'=>$order]:[]),true,303);exit;
 }
 function dt_fields(int $id,int $version,string $type):void{foreach(['csrf'=>csrf(),'action'=>'dt_save','dispatch_id'=>$id,'tracking_version'=>$version,'event_type'=>$type] as $k=>$v)echo '<input type="hidden" name="'.e($k).'" value="'.e($v).'">';}
 function dt_mail(array $r,array $h,array $snapshot,array $s):?string{
@@ -35,7 +35,8 @@ function dt_section(string $title,string $status,bool $complete,bool $open):void
 function dt_panel(PDO $p,array $u,array $r,array $snapshot):void{
  $rows=cw_rows($p,'SELECT * FROM cgs_dispatches WHERE order_id=? ORDER BY id DESC',[$r['id']]);if(!$rows)return;
  $focus=$_SESSION['dt_focus']??[];unset($_SESSION['dt_focus']);if((int)($focus['order']??0)!==(int)$r['id'])$focus=[];
- echo '<section class="panel" id="dispatch-tracking"><h2>Delivery documentation &amp; tracking</h2><p>Open a dispatch to print its docket or update delivery progress.</p>';
+ if($focus&&empty($focus['error'])){$state=dt_state(dt_events($p,(int)$focus['dispatch']));if($state['notified']&&($r['fulfilment']==='collection'||($state['tracking']&&$state['received'])))$focus=[];}
+ echo '<section class="panel" id="dispatch-tracking"><details class="ff-panel"'.($focus||isset($_SESSION['dt_error'])?' open':'').'><summary>Delivery documentation &amp; tracking</summary><p>Open a dispatch to print its docket or update delivery progress.</p>';
  foreach(['dt_notice','dt_error'] as $key)if(isset($_SESSION[$key])){echo '<p class="'.($key==='dt_error'?'error':'notice').'">'.e($_SESSION[$key]).'</p>';unset($_SESSION[$key]);}
  foreach($rows as $i=>$h){
   $id=(int)$h['id'];$events=dt_events($p,$id);$s=dt_state($events);$t=$s['tracking']??[];$collection=$r['fulfilment']==='collection';$focused=(int)($focus['dispatch']??0)===$id;
@@ -59,7 +60,7 @@ function dt_panel(PDO $p,array $u,array $r,array $snapshot):void{
   }
   if($events){echo '<details class="dt-audit"><summary>Delivery audit history</summary>';foreach($events as $ev)echo '<p>'.e($ev['created_at'].' · '.$ev['actor'].' · '.$ev['event_type'].' · '.$ev['courier'].' '.$ev['tracking_number'].' '.$ev['tracking_url'].' '.$ev['notes']).'</p>';echo '</details>';}
   echo '</div></details>';
- }echo '</section>';
+ }echo '</details></section>';
 }
 function dt_docket_rows(array $lines,array $sent,array $current):array{
  $out=[];foreach($lines as $i=>$l){if(!in_array($l['kind']??'',['sku','bundle'],true))continue;$ordered=iv_integer($l['quantity'],1);$done=(int)($sent[$i]??0);$now=(int)($current[$i]??0);if($done>$ordered||$now>$done||$now<0)throw new InvalidArgumentException('Invalid dispatch history.');if($now||$ordered>$done)$out[]=['description'=>$l['description']??'','ordered'=>$ordered,'now'=>$now,'left'=>$ordered-$done];}return $out;

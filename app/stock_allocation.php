@@ -12,7 +12,7 @@ function ia_rows(PDO $p,int $id,bool $lock=false):array {
  return cw_rows($p,'SELECT order_id,quantity FROM cgs_stock_allocations WHERE variant_id=? ORDER BY order_id'.($lock?' FOR UPDATE':''),[$id]);
 }
 function ia_total(array $rows):int{return array_sum(array_map(fn($r)=>(int)$r['quantity'],$rows));}
-function ia_event(PDO $p,int $order,int $sku,int $old,int $new,int $actor,string $reason):void {
+function ia_event(PDO $p,int $order,int $sku,int $old,int $new,?int $actor,string $reason):void {
  $p->prepare('INSERT INTO cgs_stock_allocation_events(order_id,variant_id,previous_qty,new_qty,actor_id,reason) VALUES (?,?,?,?,?,?)')->execute([$order,$sku,$old,$new,$actor,$reason]);
 }
 function ia_post(array $u):never {
@@ -37,6 +37,38 @@ function ia_cancel(PDO $p,int $order,int $actor):int {
 }
 function ia_panel(PDO $p,array $u,array $v,array $orders):void {
  $id=(int)$v['id'];$rows=ia_rows($p,$id);$map=[];foreach($rows as $r)$map[(int)$r['order_id']]=(int)$r['quantity'];$reserved=ia_total($rows);$free=max(0,(int)($v['on_hand']??0)-$reserved);
- ?><section class="panel scroll"><h2>Stock allocation</h2><p>Reserved: <strong><?=$reserved?></strong> · Unreserved physical stock: <strong><?=$free?></strong>. Allocation does not deduct stock or authorise dispatch.</p><table class="ia-numbers"><thead><tr><th>Confirmed order</th><th>Required date</th><th>Demand</th><th>Reserved</th><th>Unallocated</th><?php if(allowed($u,['operations'])):?><th>Change allocation</th><?php endif;?></tr></thead><tbody><?php foreach($orders as $o):if($o['status']!=='confirmed')continue;$old=$map[$o['id']]??0;?><tr><td><?=iv_order_reference($u,$o)?></td><td><?=e(cgs_display_date($o['date']??'Not set'))?></td><td><?=$o['qty']?></td><td><?=$old?></td><td><?=max(0,$o['qty']-$old)?></td><?php if(allowed($u,['operations'])):?><td><?php if($old||($v['active']&&$v['supply_mode']==='warehouse')):?><form method="post" action="<?=e(iv_link())?>"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="action" value="ia_save"><input type="hidden" name="variant_id" value="<?=$id?>"><input type="hidden" name="order_id" value="<?=$o['id']?>"><input type="hidden" name="previous_qty" value="<?=$old?>"><label>New reserved quantity<input type="number" name="quantity" min="0" max="<?=min($o['qty'],$free+$old)?>" value="<?=$old?>" required></label><label>Additional notes (optional)<input name="reason" maxlength="500"></label><button>Save allocation</button></form><?php else:?>Not eligible for warehouse allocation<?php endif;?></td><?php endif;?></tr><?php endforeach;?></tbody></table><p>Set quantity to zero to release a reservation. Orders are shown by required date; allocation is a deliberate Operations decision.</p></section><?php
- if(allowed($u,['operations','delivery'])):?><section class="panel scroll"><h2>Allocation history</h2><table><thead><tr><th>Date</th><th>Order</th><th>Previous</th><th>New</th><th>Staff</th><th>Reason</th></tr></thead><tbody><?php foreach(cw_rows($p,'SELECT ev.*,u.name FROM cgs_stock_allocation_events ev JOIN users u ON u.id=ev.actor_id WHERE variant_id=? ORDER BY ev.id DESC LIMIT 100',[$id]) as $ev):?><tr><td><?=e(cgs_display_date($ev['created_at']))?></td><td><?=e(so_code((int)$ev['order_id']))?></td><td><?=e($ev['previous_qty'])?></td><td><?=e($ev['new_qty'])?></td><td><?=e($ev['name'])?></td><td><?=e($ev['reason'])?></td></tr><?php endforeach;?></tbody></table></section><?php endif;
+ ?><section class="panel scroll"><h2>Stock allocation</h2><p>Reserved: <strong><?=$reserved?></strong> · Unreserved physical stock: <strong><?=$free?></strong>. Allocation does not deduct stock or authorise dispatch.</p><table class="ia-numbers"><thead><tr><th>Confirmed order</th><th>Required date</th><th>Demand</th><th>Reserved</th><th>Unallocated</th><?php if(allowed($u,['operations'])):?><th>Change allocation</th><?php endif;?></tr></thead><tbody><?php foreach($orders as $o):if($o['status']!=='confirmed')continue;$old=$map[$o['id']]??0;?><tr><td><?=iv_order_reference($u,$o)?></td><td><?=e(cgs_display_date($o['date']??'Not set'))?></td><td><?=$o['qty']?></td><td><?=$old?></td><td><?=max(0,$o['qty']-$old)?></td><?php if(allowed($u,['operations'])):?><td><?php if($old||($v['active']&&$v['supply_mode']==='warehouse')):?><form method="post" action="<?=e(iv_link())?>"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="action" value="ia_save"><input type="hidden" name="variant_id" value="<?=$id?>"><input type="hidden" name="order_id" value="<?=$o['id']?>"><input type="hidden" name="previous_qty" value="<?=$old?>"><label>New reserved quantity<input type="number" name="quantity" min="0" max="<?=min($o['qty'],$free+$old)?>" value="<?=$old?>" required></label><label>Additional notes (optional)<input name="reason" maxlength="500"></label><button>Save allocation</button></form><?php else:?>Not eligible for warehouse allocation<?php endif;?></td><?php endif;?></tr><?php endforeach;?></tbody></table><p>Set quantity to zero to release a reservation. Orders are shown by required date; online purchases reserve automatically; Operations can adjust reservations.</p></section><?php
+ if(allowed($u,['operations','delivery'])):?><section class="panel scroll"><h2>Allocation history</h2><table><thead><tr><th>Date</th><th>Order</th><th>Previous</th><th>New</th><th>Actor</th><th>Reason</th></tr></thead><tbody><?php foreach(cw_rows($p,"SELECT ev.*,COALESCE(u.name,'System – Online purchase') name FROM cgs_stock_allocation_events ev LEFT JOIN users u ON u.id=ev.actor_id WHERE variant_id=? ORDER BY ev.id DESC LIMIT 100",[$id]) as $ev):?><tr><td><?=e(cgs_display_date($ev['created_at']))?></td><td><?=e(so_code((int)$ev['order_id']))?></td><td><?=e($ev['previous_qty'])?></td><td><?=e($ev['new_qty'])?></td><td><?=e($ev['name'])?></td><td><?=e($ev['reason'])?></td></tr><?php endforeach;?></tbody></table></section><?php endif;
+}
+
+// Automatic allocation at system or staff confirmation of an online order. Caller owns
+// the order lock and transaction; follow the existing order -> SKU lock order.
+function ia_online_target(int $demand,bool $active,?array $level,int $other):int {
+ if($demand<0||$other<0)throw new InvalidArgumentException('Invalid stock demand or reservation.');
+ if(!$active||!$level||$level['supply_mode']!=='warehouse')return 0;
+ return min($demand,max(0,(int)$level['on_hand']-$other));
+}
+function ia_confirm_online(PDO $p,array $r,?int $actor):array {
+ if(!in_array($r['sales_source']??'',['online','direct'],true)||(($r['sales_source']??'')==='direct'&&$actor===null)||$r['status']!=='confirmed'||!$p->inTransaction()||($actor!==null&&$actor<1))throw new InvalidArgumentException('Online confirmation transaction required.');
+ $s=json_decode($r['order_snapshot'],true,512,JSON_THROW_ON_ERROR);
+ $d=iv_demand(oa_offer($s)['lines']);
+ foreach($d['review'] as $review)if(str_starts_with($review['reason'],'Cannot determine'))throw new InvalidArgumentException('Resolve incomplete stock demand before confirmation.');
+ $result=[];
+ foreach($d['qty'] as $id=>$needed){
+  $v=sq_one($p,'SELECT id,active FROM cgs_variants WHERE id=? FOR UPDATE',[$id]);
+  if(!$v){$result[]=['sku'=>$id,'needed'=>$needed,'reserved'=>0,'unallocated'=>$needed];continue;}
+  $level=sq_one($p,'SELECT * FROM cgs_stock_levels WHERE variant_id=? FOR UPDATE',[$id]);
+  $rows=ia_rows($p,(int)$id,true);$old=0;
+  foreach($rows as $row)if((int)$row['order_id']===(int)$r['id'])$old=(int)$row['quantity'];
+  $other=ia_total($rows)-$old;
+  if($old!==0)throw new InvalidArgumentException('Unexpected existing reservation on recorded order. Review before confirming.');
+  $new=ia_online_target($needed,!empty($v['active']),$level,$other);
+  if($new>0){
+   ia_validate('confirmed',!empty($v['active']),$level,$needed,$other,$new);
+   $p->prepare('INSERT INTO cgs_stock_allocations(order_id,variant_id,quantity,updated_by) VALUES (?,?,?,?)')->execute([$r['id'],$id,$new,$actor]);
+   ia_event($p,(int)$r['id'],(int)$id,0,$new,$actor,'Automatic reservation on '.$r['sales_source'].' order confirmation');
+  }
+  $result[]=['sku'=>$id,'needed'=>$needed,'reserved'=>$new,'unallocated'=>$needed-$new];
+ }
+ return $result;
 }
