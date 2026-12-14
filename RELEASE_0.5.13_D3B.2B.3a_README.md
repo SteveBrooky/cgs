@@ -1,0 +1,3 @@
+# SKU workspace refinements
+Baseline 0.5.13-D3B.2B.3. No migrations. Back up affected files; copy app/, assets/, bin/ and index.php to TEST, run php bin/test_cgs_0513d3b3a.php, then repeat in Dev after acceptance.
+Status is prominent in SKU editor; visibility and metrics reflect saved values. Inventory settings and parent product image editing retain separate save workflows. New records expand edit sections by default; existing records collapse them. SKU register collapses while editing. Native validation reopens hidden invalid fields. No changes to save or public catalogue rules. Test existing/new SKU saves, invalid input, parent/category inactive, no price, stock links, permissions and mobile layout. Live MySQL and browser tests not run.

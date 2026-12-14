@@ -97,7 +97,7 @@ function cat_sku_visibility(array $row,?array $parent):array {
 }
 function cat_sku_summary(array $row):void {
  $parent=null;$stock=null;
- if($row){$p=db();$q=$p->prepare('SELECT p.status,c.active category_active FROM cgs_products p JOIN cgs_categories c ON c.id=p.category_id WHERE p.id=?');$q->execute([$row['product_id']]);$parent=$q->fetch()?:null;$q=$p->prepare('SELECT s.*,COALESCE((SELECT SUM(a.quantity) FROM cgs_stock_allocations a WHERE a.variant_id=s.variant_id),0) reserved FROM cgs_stock_levels s WHERE s.variant_id=?');$q->execute([$row['id']]);$stock=$q->fetch()?:null;}
+ if($row){$p=db();$q=$p->prepare('SELECT p.status,c.active category_active FROM cgs_products p JOIN cgs_categories c ON c.id=p.category_id WHERE p.id=?');$q->execute([$row['product_id']]);$parent=$q->fetch()?:null;$q=$p->prepare('SELECT s.*,(COALESCE((SELECT SUM(a.quantity) FROM cgs_stock_allocations a WHERE a.variant_id=s.variant_id),0)+COALESCE((SELECT SUM(offer_stock.quantity) FROM cgs_assisted_offer_reservations offer_stock WHERE offer_stock.variant_id=s.variant_id AND offer_stock.expires_at>UTC_TIMESTAMP()),0)) reserved FROM cgs_stock_levels s WHERE s.variant_id=?');$q->execute([$row['id']]);$stock=$q->fetch()?:null;}
  [$state,$label]=cat_sku_visibility($row,$parent);echo '<div class="sku-visibility sku-'.e($state).'"><strong>'.e($label).'</strong><small>Based on saved settings. Save changes to refresh. Catalogue visibility does not guarantee stock or checkout eligibility.</small></div>';
  if(!$row)return;
  $free=$stock&&$stock['supply_mode']==='warehouse'?max(0,(int)$stock['on_hand']-(int)$stock['reserved']):'—';

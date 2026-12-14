@@ -32,6 +32,7 @@ class GuidedStmt extends PDOStatement{
  str_contains($q,'FROM cgs_sales_orders')=>[],
  str_contains($q,'FROM cgs_company_settings')=>[qd_company_input(['legal_name'=>'Coherent Golf Supplies','trading_name'=>'Coherent Golf Supplies'])],
  str_contains($q,'FROM cgs_stock_levels')=>[['supply_mode'=>'warehouse','on_hand'=>$this->p->onHand]],
+ str_contains($q,'cgs_assisted_offer_reservations')||str_starts_with($q,'DELETE FROM cgs_assisted_sale_review_access')=>[],
  str_contains($q,'FROM cgs_stock_allocations')=>[['order_id'=>99,'quantity'=>3]],
  str_contains($q,'FROM cgs_shop_delivery_settings')=>[$this->p->settings],
  default=>throw new RuntimeException('Unexpected SQL: '.$q)};return true;}

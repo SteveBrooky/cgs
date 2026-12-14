@@ -36,6 +36,7 @@ class DirectStmt extends PDOStatement{
  elseif(str_contains($q,'SELECT * FROM cgs_company_settings'))$this->result=qd_company_input(['legal_name'=>'Coherent Golf Supplies','trading_name'=>'Coherent Golf Supplies']);
  elseif(str_contains($q,'SELECT id,active FROM cgs_variants'))$this->result=['id'=>$params[0],'active'=>1];
  elseif(str_contains($q,'SELECT * FROM cgs_stock_levels'))$this->result=['supply_mode'=>'warehouse','on_hand'=>5];
+ elseif(str_contains($q,'FROM cgs_assisted_offer_reservations'))$this->result=[];
  elseif(str_contains($q,'SELECT order_id,quantity FROM cgs_stock_allocations'))$this->result=[['order_id'=>99,'quantity'=>3]];
  elseif(str_starts_with($q,'INSERT INTO cgs_stock_allocations')||str_starts_with($q,'INSERT INTO cgs_stock_allocation_events'))$this->p->writes[]=[$q,$params];
  else throw new RuntimeException('Unexpected SQL: '.$q);return true;}

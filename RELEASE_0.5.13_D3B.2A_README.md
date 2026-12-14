@@ -1,0 +1,15 @@
+CGS 0.5.13-D3B.2A — Record simulated online purchases
+Baseline: accepted D3B.1, migration 052 applied. No new migration.
+
+This is an intermediate release. In local TEST/Dev with payment_mode=harness, a newly authorised simulated card purchase creates a recorded online sales order with no quotation or staff creator. Payment row locking and the unique payment_id relationship prevent a second order for the same authorisation. Stock demand and original bundle composition are captured; staff confirmation, allocation and release controls are unchanged. No money received, no automatic allocation, no automatic supplier PO, no account authorisation. Do not promote to production. Freight cost is not yet recorded; zero placeholder cost means profitability is incomplete. Agreed delivery plan and charges are retained, but split dispatch automation is not implemented.
+
+Back up the application and database first. Apply from extracted patch directory, first to /Applications/MAMP/htdocs/cgs_test then after acceptance to /Applications/MAMP/htdocs/cgs:
+  rsync -av app/ /Applications/MAMP/htdocs/cgs_test/app/ && rsync -av shop/ /Applications/MAMP/htdocs/cgs_test/shop/ && rsync -av bin/ /Applications/MAMP/htdocs/cgs_test/bin/ && rsync -av index.php RELEASE_0.5.13_D3B.2A_README.md /Applications/MAMP/htdocs/cgs_test/
+  rsync -av app/ /Applications/MAMP/htdocs/cgs/app/ && rsync -av shop/ /Applications/MAMP/htdocs/cgs/shop/ && rsync -av bin/ /Applications/MAMP/htdocs/cgs/bin/ && rsync -av index.php RELEASE_0.5.13_D3B.2A_README.md /Applications/MAMP/htdocs/cgs/
+For each environment run from its root:
+  /Applications/MAMP/bin/php/php8.3.28/bin/php bin/test_cgs_0513d3b2a.php
+Expected 15 checks. Existing migration 052 must already be applied. Existing dedicated shop DB users may need narrowly scoped grants: SELECT, INSERT on cgs_sales_orders; SELECT on cgs_company_settings and cgs_variants.cost; existing reads of customers, payments and stock continue. Do not broaden to all tables or switch the production shop to staff credentials. Live database tests not performed.
+
+Start a fresh private browser session for testing: prior D2/D3A authorisations lack original cost/component snapshots and are not converted automatically. Their payment audit data remains intact. New purchases are recorded after simulated success; if order recording fails, the checkout stays locked, and Retry order recording uses the same authorisation. Receipt refresh is read-only, session-scoped, and Continue shopping starts a fresh cart. Logout clears the receipt pointer. Cross-session recovery and customer order history remain outstanding. Account requests remain pending.
+
+Test guest and registered purchases, item totals and GST, individual products and bundles, mixed stock and split delivery, same-session second purchase, decline/cancel, refresh, and existing quotation orders. Check recorded order status, Source Online, payment reference linkage, stock demand and no false payment or release. Do not dispatch simulated purchases. Do not delete old payment rows.

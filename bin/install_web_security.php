@@ -7,8 +7,8 @@ $block=<<<'APACHE'
 # Fail closed if mod_rewrite or its AllowOverride permission is unavailable.
 Options -Indexes -MultiViews
 RewriteEngine On
-# Permit only the two front controllers and trusted static assets.
-RewriteRule !^(?:|index\.php|shop/?|shop/index\.php|assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:css|js|png|jpe?g|gif|webp|svg|ico|woff2?))$ - [F,END]
+# Permit only the front controllers and secure assisted review and trusted static assets.
+RewriteRule !^(?:|index\.php|shop/?|shop/index\.php|shop/assisted\.php|assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:css|js|png|jpe?g|gif|webp|svg|ico|woff2?))$ - [F,END]
 # END CGS SECURITY 5.2.3
 APACHE;
 if(!in_array($argv[1]??'', ['--preview','--apply'],true)){fwrite(STDERR,"Use --preview or --apply\n");exit(1);}

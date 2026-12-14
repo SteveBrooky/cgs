@@ -1,0 +1,10 @@
+# CGS 0.5.11 — Commercial purchasing foundation
+Baseline: accepted 0.5.10.3, including migrations through 046 and address layout patch.
+No database migration or configuration change. Install in local cgs_test first, then local cgs after acceptance. Back up both before applying.
+
+- Retail/trade prices selected from fresh authenticated customer context. Verified, active, linked contact and active customer required. Blank (NULL) trade price falls back to retail, matching quotation pricing; explicit zero is unpriced, not a retail fallback.
+- Cart expands SKU and bundle demand across all lines. Free warehouse stock is on hand less allocations. Shared demand above free stock is marked as backorder. Supplier items/backorders remain candidates for checkout; custom or unconfigured stock items require enquiry. Cart remains non-reserving; this is not a stock guarantee.
+- Credit eligibility requires approved account terms, active linked primary contact, verified email, positive limit and no hold. Credit hold does not change pricing. Cart compares GST-inclusive merchandise subtotal with configured limit (assumed GST-inclusive), excluding delivery. Even a subtotal within the limit is NOT credit authorisation: available credit/outstanding balances and final total are not yet verified. Deposit arrangements remain manual. No orders, payments, reservations or accounting actions are created.
+- Checkout remains disabled. Future checkout must freshly validate identity, price, quantity, stock, final delivery-inclusive total and payment eligibility; credit purchases must not be auto-authorised without reliable exposure checks or a documented manual approval workflow.
+
+Local acceptance: guest vs retail vs trade pricing; blank vs zero trade price; live price update; credit hold retains trade; credit subtotal over/under limit; bundle plus individual SKU sharing stock; supplier/backorder and custom/unconfigured stock; inactive/unpriced cart line; registration and My Account regression. No live MySQL driver in build environment; unit, PDO-double and source checks only.

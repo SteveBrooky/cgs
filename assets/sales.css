@@ -95,3 +95,14 @@
 .so-register-statuses .cu-button.so-filter-active{background:#ffcf33;color:#111d40;border-color:#c49a00;font-weight:700}
 .direct-search-row{display:flex;align-items:flex-end;gap:12px;max-width:620px}.direct-search-row label{flex:1;margin:0}.direct-search-row button{flex:none}.direct-cash-choice{margin:16px 0 12px}.direct-park{margin-left:10px}.direct-draft-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #dfe2e6;padding:12px 0}.direct-draft-row p{margin:4px 0}.direct-draft-row a{flex:none}
 @media(max-width:600px){.direct-search-row{flex-wrap:wrap}.direct-search-row label{min-width:180px}.direct-draft-row{flex-wrap:wrap}.direct-park{margin-top:6px}}
+
+.cgs-branded .direct-discard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}.cgs-branded .direct-discard label{display:flex;align-items:center;gap:8px;margin:0}.cgs-branded .direct-discard input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;accent-color:#e4c900}.cgs-branded .direct-discard button{margin:0}.cgs-branded .direct-item-stock{display:flex;flex-direction:column;gap:4px}.direct-stock{font-weight:700}.direct-stock-enough{color:#227342}.direct-stock-low{color:#986000}.direct-stock-none{color:#b42318}
+
+/* D3C.5.1a — align product filters and compact draft actions. */
+.cgs-branded .direct-product-filters>label{margin:12px 0 0;min-width:0}
+.cgs-branded .direct-product-filters>button{height:var(--cgs-field-height,46px);margin:0;padding:0 14px;align-self:end}
+.cgs-branded .direct-draft-actions,.cgs-branded .direct-prepared-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cgs-branded .direct-draft-actions form,.cgs-branded .direct-prepared-actions form{margin:0}
+.cgs-branded .direct-draft-actions .cu-button,.cgs-branded .direct-draft-actions button,.cgs-branded .direct-prepared-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cgs-field-height,46px);margin:0;white-space:nowrap}
+.cgs-branded .direct-prepared-actions .direct-return-link{margin-left:auto}
+@media(max-width:600px){.cgs-branded .direct-prepared-actions .direct-return-link{margin-left:0}}

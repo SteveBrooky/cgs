@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+try {
+ require __DIR__.'/../app/bootstrap.php';
+ require ROOT.'/app/assisted_sale_review.php';
+ $https=cgs_https();cgs_security_headers($https,$config['environment']==='prod');
+ header("Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+ header('Referrer-Policy: no-referrer');header('X-Robots-Tag: noindex, nofollow');
+ if(!asr_enabled($config)){http_response_code(404);exit('Not available.');}
+ $base=$config['base_url'];$url=$base.'/shop/assisted.php';$accountUrl=$base.'/shop/?page=account';
+ require ROOT.'/app/shop_cart.php';require ROOT.'/app/shop_accounts.php';
+ shop_cart_start($base,$https);$method=$_SERVER['REQUEST_METHOD']??'GET';
+ if(!in_array($method,['GET','POST','HEAD'],true)){header('Allow: GET, HEAD, POST');http_response_code(405);exit;}
+ if($method==='POST'){
+  if(!shop_cart_token_valid($_POST['cart_token']??null,$_SESSION['cart_token'])){http_response_code(403);exit('Invalid review form. Reopen the link.');}
+  unset($_SESSION['assisted_review_hash']);$token=$_POST['review_token']??null;
+  if(asr_token_valid($token))$_SESSION['assisted_review_hash']=hash('sha256',$token);
+  session_write_close();header('Location: '.$url,true,303);exit;
+ }
+ $account=sa_current(shop_db(),$_SESSION);$hash=$_SESSION['assisted_review_hash']??null;$csrf=$_SESSION['cart_token'];
+ $opening=($_GET['open']??null)==='1';$review=$opening?null:asr_read(shop_db(),$account,$hash);session_write_close();
+} catch(Throwable $ex){if(session_status()===PHP_SESSION_ACTIVE)session_abort();error_log((string)$ex);http_response_code(503);exit('The review service is temporarily unavailable.');}
+?><!doctype html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Assisted offer | Coherent Golf Supplies</title><link rel="stylesheet" href="<?=e($base)?>/assets/shop/shop.css"><script src="<?=e($base)?>/assets/shop/assisted_review.js" defer></script></head><body><div class="preview"><?=e(strtoupper($config['environment']))?> · SECURE OFFER PREVIEW</div><header class="header"><div class="wrap header-inner"><a class="logo" href="<?=e($base)?>/shop/"><img src="<?=e($base)?>/assets/brand/cgs-white.png" alt="Coherent Golf Supplies" width="900" height="400"></a><div class="utility"><a href="<?=e($accountUrl)?>">My account</a></div></div></header><main class="wrap section inner assisted-review">
+<form method="post" action="<?=e($url)?>" id="assisted-review-open" hidden><input type="hidden" name="cart_token" value="<?=e($csrf)?>"><input type="hidden" name="review_token" value=""></form>
+<h1>Prepared order offer</h1><p>Agreed available stock is held until the offer expires. Customer confirmation and payment are not available in this release.</p>
+<?php if($opening):?><p>Opening secure review link…</p><noscript><p>JavaScript is required to open the review link.</p></noscript><?php elseif(!$account):?><p>Sign in with your authorised CGS shop account to review a prepared order.</p><a class="btn primary" href="<?=e($accountUrl)?>">Sign in</a><noscript><p>JavaScript is required to open a secure review link.</p></noscript>
+<?php elseif(!$review):?><p>Unable to open a prepared order. The link may be expired, replaced or not authorised for this account. Sign out if needed, then reopen the link with the nominated account, or contact CGS.</p><a class="btn secondary" href="<?=e($accountUrl)?>">My account / sign out</a>
+<?php else:$s=$review['snapshot']; require_once ROOT.'/app/display_date.php';?><section class="assisted-sheet" aria-label="Prepared order details"><h2><?=e($s['customer'])?></h2><?php if($s['contact']!==''):?><p>Prepared for <?=e($s['contact'])?></p><?php endif;?><p class="assisted-expiry">Offer valid until <strong><?=e(asr_expiry_label($review['expires_at']))?></strong>. Reserved quantities are held for this offer until then.</p><div class="assisted-table-scroll" role="region" aria-label="Prepared products" tabindex="0"><table class="assisted-products"><thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Reserved for you</th><th scope="col">Backorder</th><th scope="col">Unit ex GST</th><th scope="col">Total ex GST</th></tr></thead><tbody><?php foreach($s['lines'] as $l):?><tr><th scope="row"><?=e($l['description'])?><?php if($l['reference']!==''):?><small><?=e($l['reference'])?></small><?php endif;?></th><td><?=e($l['quantity'])?></td><td><?=e($l['ready'])?></td><td><?=e($l['shortage'])?></td><td><?=e(asr_money($l['unit_cents']))?></td><td><?=e(asr_money($l['net_cents']))?></td></tr><?php endforeach;?></tbody></table></div><dl class="assisted-totals"><dt>Freight ex GST</dt><dd><?=e(asr_money($s['freight_cents']))?></dd><dt>Total ex GST</dt><dd><?=e(asr_money($s['net_cents']))?></dd><dt>GST</dt><dd><?=e(asr_money($s['gst_cents']))?></dd><dt class="assisted-grand">Total incl GST (NZD)</dt><dd class="assisted-grand"><?=e(asr_money($s['total_cents']))?></dd></dl><h3>Agreed delivery</h3><p><?=e($s['arrangement'])?></p><div class="assisted-addresses"><?php foreach(['billing'=>'Billing address','delivery'=>'Delivery address'] as $key=>$label):if(trim($s[$key])==='')continue;?><section><h4><?=e($label)?></h4><p><?=nl2br(e($s[$key]))?></p></section><?php endforeach;?></div><?php if(trim($s['customer_po'])!==''):?><p>Customer PO: <?=e($s['customer_po'])?></p><?php endif;?><?php if(!empty($s['required_date'])):?><p>Required date: <?=e(cgs_display_date($s['required_date']))?></p><?php endif;?></section><?php endif;?><p><a href="<?=e($base)?>/shop/">Return to shop</a></p></main></body></html>

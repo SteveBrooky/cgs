@@ -17,6 +17,7 @@ class AllocationStmt extends PDOStatement {
   $params??=[];$this->p->calls[]=[$this->sql,$params];
   if(str_contains($this->sql,'SELECT id,active FROM cgs_variants'))$this->data=['id'=>$params[0],'active'=>1];
   elseif(str_contains($this->sql,'SELECT * FROM cgs_stock_levels'))$this->data=['supply_mode'=>'warehouse','on_hand'=>5];
+  elseif(str_contains($this->sql,'FROM cgs_assisted_offer_reservations'))$this->data=[];
   elseif(str_contains($this->sql,'SELECT order_id,quantity FROM cgs_stock_allocations'))$this->data=[['order_id'=>99,'quantity'=>3]];
   elseif(str_starts_with($this->sql,'INSERT INTO cgs_stock_allocations')||str_starts_with($this->sql,'INSERT INTO cgs_stock_allocation_events')){$this->p->writes[]=[$this->sql,$params];}
   else throw new RuntimeException('Unexpected SQL: '.$this->sql);
@@ -46,7 +47,7 @@ check($a===[['sku'=>7,'needed'=>4,'reserved'=>2,'unallocated'=>2]],'Reserve free
 check(count($p->writes)===2,'Allocation and audit event written');
 check($p->writes[0][1]===[1,7,2,null],'System reservation uses no fictitious user');
 check($p->writes[1][1]===[1,7,0,2,null,'Automatic reservation on online order confirmation'],'System audit event retains quantity change');
-check(count(array_filter($p->calls,fn($call)=>str_contains($call[0],'FOR UPDATE')))===3,'SKU, level and reservation reads locked');
+check(count(array_filter($p->calls,fn($call)=>str_contains($call[0],'FOR UPDATE')))===4,'SKU, level and both reservation ledgers locked');
 $p=new AllocationDb();$a=ia_confirm_online($p,$r,42);check($p->writes[0][1][3]===42&&$p->writes[1][1][4]===42,'Staff confirmation still attributes actual actor');
 $p=new AllocationDb();$p->transaction=false;try{ia_confirm_online($p,$r,null);check(false,'Require transaction');}catch(InvalidArgumentException){check(!$p->writes,'Require transaction');}
 $p=new AllocationDb();$bad=$r;$bad['status']='recorded';try{ia_confirm_online($p,$bad,null);check(false,'Require confirmed order');}catch(InvalidArgumentException){check(!$p->writes,'Require confirmed order');}

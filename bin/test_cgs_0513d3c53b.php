@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+ob_start();require __DIR__.'/test_cgs_0513d3c52.php';ob_end_clean();$n=0;
+require_once __DIR__.'/../app/shop_product.php';
+function rejected53b(callable $f,string $label):void{try{$f();}catch(InvalidArgumentException){check(true,$label);return;}check(false,$label);}
+check(asr_default_hours([])===48&&asr_default_hours(['assisted_offer_hours'=>72])===72,'Default 48 hours; environment override supported');
+check(asr_offer_hours('12')===12&&asr_offer_hours(720)===720,'Per-offer whole-hour adjustment');
+foreach([0,-1,721,'1.5','1e2','048',[],true,'48 OR 1=1'] as $bad)rejected53b(fn()=>asr_offer_hours($bad),'Reject invalid validity '.json_encode($bad));
+check(asr_expiry_label('2026-12-14 00:00:00')==='14/12/2026 1:00 pm NZDT','UTC expiry displayed in New Zealand summer time');
+check(asr_expiry_label('2026-06-14 00:00:00')==='14/06/2026 12:00 pm NZST','UTC expiry displayed in New Zealand winter time');
+$plan=asr_offer_plan($prepared);check($plan===[7=>['ordered'=>4,'ready'=>2,'shortage'=>2]],'Exact reviewed split retained');
+$p=new ReviewDb($a);$l=asr_issue($p,$prepared,2);$key=$prepared['token'];
+check($p->holds===[[$key,7,4,2,'2026-12-16 00:00:00']],'Reserve only agreed physical units; persist order and expiry');
+check($p->access[7]===$p->holds[0][4]&&$l['expires_at']===$p->access[7]&&$l['reserved']===2,'Identical UTC expiry for access and every held line');
+check(asr_status($p,$key,2)['active']===1,'Active issued offer visible to staff');
+check(ia_total(ia_rows($p,7,true))===5&&ia_offer_total($p,7)===2,'Confirmed and offer allocations counted exactly once');
+check(direct_available($p,7)===0&&direct_stock($p,7,4,true)['ready']===0,'Direct sales cannot use another customer’s held units');
+check(ia_planning_stock($p,7,['supply_mode'=>'warehouse','on_hand'=>5])['on_hand']===3,'Planning deducts offer stock but not confirmed demand twice');
+check(shop_stock_assessment([['id'=>7,'supply_mode'=>'warehouse','on_hand'=>5,'reserved'=>5,'allow_backorders'=>0]],1)['status']==='restricted','Online restricted SKU is unavailable with active holds');
+check(shop_stock_assessment([['id'=>7,'supply_mode'=>'warehouse','on_hand'=>5,'reserved'=>5,'allow_backorders'=>1]],1)['status']==='backorder','Online backorders remain possible where allowed');
+$level=['on_hand'=>5,'supply_mode'=>'warehouse'];rejected53b(fn()=>ia_validate('confirmed',true,$level,1,ia_total(ia_rows($p,7,true)),1),'Manual order allocation cannot overlap offer stock');
+check(!ff_stock_check(1,['active'=>1,'supply_mode'=>'warehouse','reserved'=>0,'total_reserved'=>5,'on_hand'=>5])[0],'Release readiness excludes held stock');
+check(ds_stock_after(3,3,5,5)===[2,0],'Dispatch of own confirmed allocation preserves two offer-held units');
+rejected53b(fn()=>ds_stock_after(4,3,5,5),'Dispatch cannot consume another commitment');
+$second=$prepared;$second['token']=str_repeat('e',64);if($second['token']===$key)$second['token']=str_repeat('f',64);$before=$p->access;$holds=$p->holds;
+rejected53b(fn()=>asr_issue($p,$second,2),'Competing offer cannot reserve the same two units');
+check($p->access===$before&&$p->holds===$holds,'Rejected competing offer leaves existing offer intact');
+$renew=asr_issue($p,$prepared,3,24);$p->revision=3;
+check($renew['token']!==$l['token']&&asr_read($p,$a,hash('sha256',$l['token']))===null,'Replacement revokes old customer link');
+check($p->holds===[[$key,7,4,2,'2026-12-15 00:00:00']],'Replacement excludes its own existing hold and changes validity atomically');
+$before=$p->access;$holds=$p->holds;$p->externalHolds=[[str_repeat('c',64),7,1,1,'2026-12-20 00:00:00']];
+rejected53b(fn()=>asr_issue($p,$prepared,4),'Insufficient replacement stock rejects the whole issue');
+check($p->access===$before&&$p->holds===$holds,'Failed replacement has not deleted earlier access or holds');$p->externalHolds=[];
+$p->now='2026-12-15 00:00:00';check(ia_offer_total($p,7)===0&&direct_available($p,7)===2,'Stock available immediately at expiry without cron');
+check(asr_status($p,$key,3)['active']===0&&asr_read($p,$a,$p->access[2])===null,'Expiry disables link and retains staff expired state');
+$p->now='2026-12-14 00:00:00';asr_revoke($p,$key);check(!$p->holds&&!$p->access&&ia_total(ia_rows($p,7,true))===3,'Withdrawal releases only temporary reservation');
+$p=new ReviewDb($a);$p->onHand=12;$l=asr_issue($p,$prepared,2);check($p->holds[0][3]===2,'Incoming/new stock does not silently change agreed backorders');
+$order=$prepared['review']['row']+['id'=>15,'sales_source'=>'online','status'=>'confirmed'];$p->onHand=5;$alloc=ia_confirm_online($p,$order,null);
+check($alloc===[['sku'=>7,'needed'=>4,'reserved'=>0,'unallocated'=>4]]&&!$p->writes,'Online confirmation cannot allocate offer-held stock');
+$p->now='2026-12-16 00:00:00';$alloc=ia_confirm_online($p,$order,null);check($alloc[0]['reserved']===2&&$p->writes[0][1]===[15,7,2,null],'Online order can allocate stock after expiry');
+$p=new ReviewDb($a);$p->supplyMode='supplier';rejected53b(fn()=>asr_issue($p,$prepared,2),'Reviewed ready stock cannot be reserved from non-warehouse');
+$p=new ReviewDb($a);$p->skuActive=false;rejected53b(fn()=>asr_issue($p,$prepared,2),'Inactive SKU rejected before access write');
+$allBackorder=$prepared;$s=json_decode($allBackorder['review']['row']['order_snapshot'],true);$s['direct_delivery']['key']='complete';$s['direct_delivery']['review_stock'][7]['ready']=0;$s['direct_delivery']['review_stock'][7]['shortage']=4;$allBackorder['review']['row']['order_snapshot']=json_encode($s,JSON_THROW_ON_ERROR);
+$p=new ReviewDb($a);$p->onHand=3;$l=asr_issue($p,$allBackorder,2);check($l['reserved']===0&&$p->holds[0][2]===4&&$p->holds[0][3]===0,'All-backorder offer valid without reserving physical units');
+check(asr_read($p,$a,$p->access[2])['snapshot']['lines'][0]['shortage']===4,'All-backorder customer snapshot retained');
+$p->holds=[];check(asr_read($p,$a,$p->access[2])===null&&asr_status($p,$key,2)===null,'Legacy preview links without reservation ledger are not treated as issued offers');
+$bad=$prepared;$bad['items'][7]='3';rejected53b(fn()=>asr_offer_plan($bad),'Draft quantity must reconcile with stock review');
+$bad=$prepared;$s=json_decode($bad['review']['row']['order_snapshot'],true);$s['direct_delivery']['review_stock'][7]['shortage']=1;$bad['review']['row']['order_snapshot']=json_encode($s);rejected53b(fn()=>asr_offer_plan($bad),'Malformed ready/backorder quantities rejected');
+// Multi-SKU orders validate all lines before a new offer or replacement is written.
+$multi=$prepared;$s=json_decode($multi['review']['row']['order_snapshot'],true);$first=$s['commercial_order']['lines'][0];$first['catalogue_id']=5;$first['quantity']='4';array_unshift($s['commercial_order']['lines'],$first);$s['direct_delivery']['review_stock'][5]=$s['direct_delivery']['review_stock'][7];$multi['items'][5]='4';$multi['review']['row']['order_snapshot']=json_encode($s,JSON_THROW_ON_ERROR);
+$p=new ReviewDb($a);$l=asr_issue($p,$multi,2);check(array_column($p->holds,1)===[5,7],'Multiple SKU locks and reservation inserts use stable numeric order');
+$locks=array_values(array_filter($p->calls,fn($q)=>str_contains($q[0],'FROM cgs_variants')&&str_contains($q[0],'FOR UPDATE')));check(array_column($locks,1)===[[5],[7]],'Actual issuance obtains shared per-SKU write locks in order');
+$p=new ReviewDb($a);$p->externalHolds=[[str_repeat('c',64),7,1,1,'2026-12-20 00:00:00']];rejected53b(fn()=>asr_issue($p,$multi,2),'Later SKU shortage rejects multi-SKU offer');check(!$p->access&&!$p->holds,'No partial offer on multi-line validation failure');
+$root=dirname(__DIR__);$staff=file_get_contents($root.'/app/direct_sales.php');$migration=file_get_contents($root.'/database/migrations/060_assisted_offer_reservations.sql');
+check(str_contains($migration,'ON DELETE CASCADE')&&str_contains($migration,'CHECK (ordered_quantity > 0 AND quantity <= ordered_quantity)'),'Foreign-key cleanup and quantity constraints');
+check(str_contains($staff,"asr_issue(\$p,\$d,\$rev+1,\$hours);\$d['assisted']['status']='issued';direct_draft_save(\$p,\$owner,\$d,\$rev);\$p->commit();"),'Issue and replacement advance draft revision in the same transaction');
+check(str_contains($staff,"asr_revoke(\$p,\$key);\$d['assisted']['status']='withdrawn';direct_draft_save(\$p,\$owner,\$d,\$rev);\$p->commit();"),'Withdraw advances revision in same transaction');
+check(str_contains($staff,"if(\$op==='assisted_edit')")&&str_contains($staff,"asr_revoke(\$p,\$key);if(isset(\$d['freight']))")&&str_contains($staff,'if($p->inTransaction())$p->rollBack()'),'Edit invalidates existing link and retains freight for explicit re-review; transaction rollback path');
+foreach(['shop_product','catalogue','fulfilment'] as $file){$s=file_get_contents($root.'/app/'.$file.'.php');check(str_contains($s,'SUM(offer_stock.quantity)')&&str_contains($s,'offer_stock.expires_at>UTC_TIMESTAMP()'),'Read model subtracts active offers: '.$file);}
+foreach(['inventory','procurement','purchase_order','purchase_order_amendment','procurement_controls'] as $file)check(str_contains(file_get_contents($root.'/app/'.$file.'.php'),'ia_planning_stock('),'Planning excludes temporary holds: '.$file);
+check(str_contains(file_get_contents($root.'/app/delivery_forecast.php'),'ia_offer_total($p,$id)'),'Forecast excludes active holds');
+check(str_contains(file_get_contents($root.'/app/dispatch.php'),'ia_total($rows)')&&str_contains(file_get_contents($root.'/app/release_authorisation.php'),'ia_total($rows)-$old'),'Dispatch and release use combined lock totals');
+check(str_contains(file_get_contents($root.'/app/inventory.php'),'$reserved=ia_total(ia_rows($p,$id,true))'),'Stock recount cannot reduce physical stock below both ledgers');
+check(!preg_match('/(?:INSERT INTO|UPDATE) cgs_sales_orders|(?:INSERT INTO|UPDATE) cgs_payment_requests/',file_get_contents($root.'/app/assisted_sale_review.php')),'Offer issuance never creates sales order or payment');
+echo "$n D3C.5.3b checks passed (mock PDO and source contracts; no live MySQL).\n";

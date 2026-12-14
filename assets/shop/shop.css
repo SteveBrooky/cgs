@@ -75,3 +75,13 @@
 .checkout .purchase-review-totals{display:grid;grid-template-columns:minmax(0,1fr);margin:22px 0;gap:12px}.purchase-review-totals .purchase-total{border-top:1px solid var(--line);padding-top:18px;margin-top:8px;font-weight:750}.purchase-review-totals .purchase-total dd{font-size:clamp(1.3rem,3.5vw,1.85rem)}
 .purchase-review-lock{display:flex;align-items:flex-start;gap:10px;padding-top:16px;border-top:1px solid var(--line);color:#596273;font-size:.88rem}.purchase-review-lock svg{flex:none;margin-top:2px}.purchase-review-lock strong{color:var(--ink)}.purchase-review-lock p{margin:5px 0 0}
 @media(max-width:480px){.purchase-review-meta{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px}.purchase-review-totals .purchase-total{font-size:1rem}.purchase-review-totals .purchase-total dd{font-size:1.3rem}.purchase-review-items li,.purchase-total-row{gap:10px}}
+
+/* Assisted review: scoped to the secure, read-only prepared-order screen. */
+.assisted-review h1{font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:.5rem}
+.assisted-sheet{width:100%;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,30px);background:white}
+.assisted-sheet h2{margin-top:0}.assisted-expiry{color:var(--muted)}
+.assisted-table-scroll{overflow-x:auto;margin:20px 0}.assisted-products{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}
+.assisted-products th,.assisted-products td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}
+.assisted-products thead th{background:#f5f6f8;font-size:.85rem}.assisted-products th:first-child{text-align:left}.assisted-products tbody th{font-weight:600}.assisted-products small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.assisted-products td{white-space:nowrap}
+.assisted-totals{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;width:min(100%,390px);margin:24px 0 24px auto;font-variant-numeric:tabular-nums}.assisted-totals dt,.assisted-totals dd{margin:0;text-align:right}.assisted-grand{font-weight:750;border-top:2px solid var(--ink);padding-top:10px}
+.assisted-addresses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}.assisted-addresses section{border:1px solid var(--line);border-radius:6px;padding:16px}.assisted-addresses h4{margin:0 0 8px}.assisted-addresses p{margin:0;overflow-wrap:anywhere}

@@ -1,0 +1,62 @@
+PASS: NZ date format preserves server clock
+PASS: Full-width sheet
+PASS: Scrollable numeric table
+PASS: Right-aligned totals
+PASS: Responsive address layout
+PASS: Optional details suppressed
+PASS: Preview-only notice preserved
+PASS: Allow 
+PASS: Allow index.php
+PASS: Allow shop/
+PASS: Allow shop/index.php
+PASS: Allow shop/assisted.php
+PASS: Allow assets/shop/shop.css
+PASS: Deny app/bootstrap.php
+PASS: Deny shop/other.php
+PASS: Deny bin/migrate.php
+PASS: Deny config/local.php
+PASS: Deny database/migrations/059_assisted_sale_review_access.sql
+PASS: Deny assets/a.php
+PASS: Deny shop/assisted.php.bak
+PASS: Release label
+21 D3C.5.3a checks passed (source contracts and allowlist regex; no live browser/database).
+PASS: Production disabled
+PASS: Exact verified account eligible
+PASS: Reject changed identity status
+PASS: Reject changed identity customer_status
+PASS: Reject changed identity email_verified_at
+PASS: Reject changed identity customer_id
+PASS: Reject changed identity contact_id
+PASS: Reject changed identity id
+PASS: Unauthenticated no lookup
+PASS: Invalid hash no lookup
+PASS: Random link uses verified login identity
+PASS: Raw token absent from DB parameters
+PASS: Authorised review displays agreed total
+PASS: Agreed quantity
+PASS: Line allowlist
+PASS: No private commercial fields
+PASS: Wrong account denied
+PASS: Different contact same customer denied
+PASS: Different customer denied
+PASS: Stale account session denied
+PASS: Expired link denied
+PASS: Edited revision denied
+PASS: Deleted draft denied
+PASS: Replacement revokes old link
+PASS: SQL checks current account, expiry and revision
+PASS: Explicit revoke
+PASS: No automatic account association
+PASS: Issuance requires transaction
+PASS: Existing CSRF and shop authentication
+PASS: No payment/order processing
+PASS: Review does not overwrite cart
+PASS: Staff issuance uses locked owned draft
+PASS: Deletion and unique digest constraints
+PASS: Token fragment cleared
+34 D3C.5.2 checks passed (mock PDO, source contracts and snapshot; no live MySQL).
+24 security foundation checks passed. No database writes performed.
+No syntax errors detected in index.php
+No syntax errors detected in shop/assisted.php
+No syntax errors detected in bin/install_web_security.php
+No syntax errors detected in bin/test_cgs_0513d3c53a.php

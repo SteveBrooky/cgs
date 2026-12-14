@@ -65,7 +65,7 @@ function shop_detail_price(mixed $retail,int $qty): array {
 }
 function shop_detail(PDO $pdo,string $kind,int $id,int $variant,int $qty,bool $trade=false): ?array {
     $vp=$trade?'CASE WHEN v.trade IS NOT NULL THEN v.trade ELSE v.retail END':'v.retail';$bp=$trade?'CASE WHEN b.trade IS NOT NULL THEN b.trade ELSE b.retail END':'b.retail';
-    $stock='s.supply_mode,s.on_hand,s.allow_backorders,lt.lead_min,lt.lead_max,sl.lead_min AS supplier_min,sl.lead_max AS supplier_max,COALESCE((SELECT SUM(a.quantity) FROM cgs_stock_allocations a WHERE a.variant_id=v.id),0) AS reserved';
+    $stock='s.supply_mode,s.on_hand,s.allow_backorders,lt.lead_min,lt.lead_max,sl.lead_min AS supplier_min,sl.lead_max AS supplier_max,(COALESCE((SELECT SUM(a.quantity) FROM cgs_stock_allocations a WHERE a.variant_id=v.id),0)+COALESCE((SELECT SUM(offer_stock.quantity) FROM cgs_assisted_offer_reservations offer_stock WHERE offer_stock.variant_id=v.id AND offer_stock.expires_at>UTC_TIMESTAMP()),0)) AS reserved';
     if($kind==='product'){
         $s=$pdo->prepare('SELECT p.id,p.name,p.description,c.name AS category FROM cgs_products p JOIN cgs_categories c ON c.id=p.category_id WHERE p.id=? AND '.shop_product_visible());$s->execute([$id]);$p=$s->fetch();if(!$p)return null;
         $s=$pdo->prepare("SELECT v.id,v.name,v.sku,v.cost AS order_cost,$vp AS retail,v.variant_options,$stock FROM cgs_variants v LEFT JOIN cgs_stock_levels s ON s.variant_id=v.id LEFT JOIN cgs_sku_lead_times lt ON lt.variant_id=v.id LEFT JOIN cgs_supplier_lead_times sl ON sl.supplier_id=v.supplier_id WHERE v.product_id=? AND v.active=1 ORDER BY v.name,v.id");$s->execute([$id]);$rows=$s->fetchAll();$selected=shop_detail_select($rows,$variant);if(!$selected)return null;

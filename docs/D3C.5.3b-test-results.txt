@@ -1,0 +1,38 @@
+CGS 0.5.13-D3C.5.3b automated regression results
+PHP 8.4.24 CLI, no PDO MySQL or live MySQL/Apache.
+First field is script exit status; all 35 were zero.
+0 test_cgs_0513d3b2b1a 16 D3B.2B.1a checks passed (mock allocation, no database writes).
+0 test_cgs_0513d3b2b1b 17 checks passed (no live database).
+0 test_cgs_0513d3b2b2 17 D3B.2B.2 checks passed (pure PHP and source checks; no live database).
+0 test_cgs_0513d3b2b2b 17 D3B.2B.2b checks passed (pure PHP and source checks; no live database).
+0 test_cgs_0513d3b2b2e 14 delivery panel rendering checks passed. No live database.
+0 test_cgs_0513d3b2b3 22 split delivery checks passed (no live database).
+0 test_cgs_0513d3c1 20 direct sale checks passed (mock PDO and HTML; no live database).
+0 test_cgs_0513d3c1a 34 combined direct sale and workflow checks passed (mock PDO and HTML; no live database).
+0 test_cgs_0513d3c1a_panels 20 combined panel rendering checks passed (no live database).
+0 test_cgs_0513d3c2 76 D3C.2 guided workspace checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+0 test_cgs_0513d3c3 107 D3C.3 address, payment and handover checks passed (mock PDO, HTML and subprocess POSTs; no live database).
+0 test_cgs_0513d3c3a 47 D3C.3a checks passed (mock PDO, HTML, validation and existing workflow helpers; no live database).
+0 test_cgs_0513d3c4 28 D3C.4 draft checks passed (mock PDO and subprocess POSTs; no live database).
+0 test_cgs_0513d3c51 16 D3C.5.1 checks passed (mock PDO).
+0 test_cgs_0513d3c51a 8 D3C.5.1a checks passed (mock PDO).
+0 test_cgs_0513d3c52 34 D3C.5.2 checks passed (mock PDO, source contracts and snapshot; no live MySQL).
+0 test_cgs_0513d3c53a 21 D3C.5.3a checks passed (source contracts and allowlist regex; no live browser/database).
+0 test_cgs_0513d3c53b 65 D3C.5.3b checks passed (mock PDO and source contracts; no live MySQL).
+0 test_delivery_forecast 62 tests, 0 failures
+0 test_dispatch 27 dispatch checks passed. No database writes performed.
+0 test_fulfilment 31 fulfilment checks passed. No database writes performed.
+0 test_goods_receipts 22 goods receipt checks passed. No database writes performed.
+0 test_inventory 59 tests, 0 failures
+0 test_order_amendment 31 tests, 0 failures
+0 test_order_completion 26 order completion checks passed. No database writes performed.
+0 test_procurement 24 tests, 0 failures
+0 test_procurement_controls 28 tests, 0 failures
+0 test_purchase_order 39 tests, 0 failures
+0 test_release_authorisation 37 release authorisation checks passed. No database writes performed.
+0 test_security_foundation 24 security foundation checks passed. No database writes performed.
+0 test_shop_cart 46 shopping cart checks passed. No database writes performed.
+0 test_shop_checkout_512 38 checkout checks passed (unit and source checks, no live database).
+0 test_shop_product 45 product detail checks passed. No database writes performed.
+0 test_shop_security_5103 61 security checks passed (PDO doubles, HTML and private test outbox, no live database or mail).
+0 test_stock_allocation 27 tests, 0 failures

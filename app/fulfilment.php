@@ -99,7 +99,7 @@ function ff_assess(array $r,array $snapshot,array $customer,array $stock,?array 
 function ff_stock(PDO $p,int $order,array $ids):array {
  $out=[];$alloc=cw_rows($p,'SELECT variant_id,quantity FROM cgs_stock_allocations WHERE order_id=?',[$order]);foreach($alloc as $a)$ids[]=(int)$a['variant_id'];$ids=array_values(array_unique($ids));
  foreach(array_chunk($ids,500) as $chunk){$marks=implode(',',array_fill(0,count($chunk),'?'));
-  $sql="SELECT v.id,v.sku,v.name,v.active,s.supply_mode,s.on_hand,t.custom_min,t.custom_max,COALESCE(a.quantity,0) reserved,COALESCE((SELECT SUM(z.quantity) FROM cgs_stock_allocations z WHERE z.variant_id=v.id),0) total_reserved FROM cgs_variants v LEFT JOIN cgs_stock_levels s ON s.variant_id=v.id LEFT JOIN cgs_sku_lead_times t ON t.variant_id=v.id LEFT JOIN cgs_stock_allocations a ON a.variant_id=v.id AND a.order_id=? WHERE v.id IN ($marks)";
+  $sql="SELECT v.id,v.sku,v.name,v.active,s.supply_mode,s.on_hand,t.custom_min,t.custom_max,COALESCE(a.quantity,0) reserved,(COALESCE((SELECT SUM(z.quantity) FROM cgs_stock_allocations z WHERE z.variant_id=v.id),0)+COALESCE((SELECT SUM(offer_stock.quantity) FROM cgs_assisted_offer_reservations offer_stock WHERE offer_stock.variant_id=v.id AND offer_stock.expires_at>UTC_TIMESTAMP()),0)) total_reserved FROM cgs_variants v LEFT JOIN cgs_stock_levels s ON s.variant_id=v.id LEFT JOIN cgs_sku_lead_times t ON t.variant_id=v.id LEFT JOIN cgs_stock_allocations a ON a.variant_id=v.id AND a.order_id=? WHERE v.id IN ($marks)";
   foreach(cw_rows($p,$sql,array_merge([$order],$chunk)) as $v)$out[(int)$v['id']]=$v;
  }return $out;
 }
